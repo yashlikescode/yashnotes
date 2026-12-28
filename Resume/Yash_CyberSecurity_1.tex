@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=17mm,top=18mm,bottom=14mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tgheros,enumitem,xcolor,hyperref}
+\renewcommand{\familydefault}{\sfdefault}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\definecolor{accent}{HTML}{075D68}
+\definecolor{ink}{HTML}{172B3D}
+\hypersetup{colorlinks,urlcolor=accent,pdfauthor={Yashasvi},pdftitle={Yashasvi | Cybersecurity / Application Security}}
+\pagestyle{empty}\linespread{1.09}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=14pt,topsep=3pt,itemsep=4pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\vspace{13pt}{\large\bfseries\color{accent}#1}\par\vspace{2pt}{\color{accent}\hrule}\vspace{5pt}}
+\newcommand{\entry}[2]{\par\textbf{#1}\hfill{\small #2}\par}
+\newcommand{\skill}[2]{\par\makebox[37mm][l]{\textbf{#1}}#2\par}
+\newcommand{\movies}[1]{\entry{MoviesDB -- #1}{\href{https://moviesdb.yasv.win/}{Live site}\quad\href{https://github.com/Movies-DataBase}{GitHub}}}
+\begin{document}
+\color{ink}\raggedright
+{\Huge\bfseries Yashasvi}\hfill{\large\bfseries\color{accent}Cybersecurity / Application Security}\par
+\vspace{5pt}
+{\small +91 8540904380 \hfill\href{mailto:kmryashasvi@gmail.com}{kmryashasvi@gmail.com}\hfill
+\href{https://www.linkedin.com/in/kmryashasvi}{linkedin.com/in/kmryashasvi}\hfill
+\href{https://www.yasv.win}{www.yasv.win}}\par
+\vspace{13pt}
+Full-stack developer with two years of enterprise experience and a focus on API security. Built authentication and access controls for a live web application and used static analysis to improve code quality at Tata Consultancy Services.
+\heading{Technical Skills}
+\skill{Identity \& access}{JWT, OAuth 2.0, role-based access control (RBAC), bcrypt, Spring Security}
+\skill{Code review}{SonarQube, static analysis, unit testing, Postman}
+\skill{Infrastructure}{Linux, SSH, TLS, Docker, GitHub Actions, AWS, Azure}
+\skill{Development}{Python, Java, SQL, Django, Spring Boot, REST APIs}
+\heading{Security Projects}
+\movies{Identity and access management}
+\begin{itemize}
+\item Built a dedicated Django authentication service for a movie collection platform, separating user accounts and credentials from movie management.
+\item Hashed passwords with bcrypt and used JSON Web Tokens (JWTs) to authenticate API requests.
+\item Applied role-based authorization to restrict which operations authenticated users could perform on the platform.
+\end{itemize}
+\vspace{3pt}
+\entry{Linux server access and TLS guide}{SSH, Apache, Certbot}
+\begin{itemize}
+\item Documented SSH access to Linux servers and the steps to install TLS certificates on Apache and inspect existing certificates with Certbot.
+\end{itemize}
+\heading{Experience}
+\entry{Tata Consultancy Services \enspace / \enspace Full-Stack Developer}{Jan 2025 -- Present}
+\begin{itemize}
+\item Integrated LLM-assisted code analysis into the team's SonarQube remediation workflow. Resolved over 2,000 findings and reduced reported technical debt by 90\%.
+\item Mentored two developers on code review, debugging and testing practices for Spring Boot services handling over 50,000 API requests per day.
+\item Built CI/CD pipelines with GitHub Actions to deploy eight Docker applications across development, staging and production, cutting deployment time by 40\%.
+\end{itemize}
+\vspace{3pt}
+\entry{Vandhana International Pvt. Ltd. \enspace / \enspace Service Engineer}{May 2024 -- Aug 2024}
+\begin{itemize}
+\item Used Python to validate Indian Railways track infrastructure data and resolve discrepancies before integrating the records into the target system.
+\end{itemize}
+\heading{Education}
+\entry{Gati Shakti Vishwavidyalaya, Vadodara}{May 2020 -- Apr 2024}
+B.Tech in Electronics and Communication Engineering \enspace / \enspace CGPA 8.02
+\heading{Certifications}
+\entry{Claude Certified Developer -- Foundations (CCDV-F), Anthropic}{Dec 2026}
+\entry{GitHub Copilot Certification (GH-300), GitHub}{Jun 2026}
+\end{document}

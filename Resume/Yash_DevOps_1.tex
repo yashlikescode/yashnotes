@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=17mm,top=18mm,bottom=14mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tgheros,enumitem,xcolor,hyperref}
+\renewcommand{\familydefault}{\sfdefault}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\definecolor{accent}{HTML}{075D68}
+\definecolor{ink}{HTML}{172B3D}
+\hypersetup{colorlinks,urlcolor=accent,pdfauthor={Yashasvi},pdftitle={Yashasvi | DevOps Engineer}}
+\pagestyle{empty}\linespread{1.09}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=14pt,topsep=3pt,itemsep=4pt,parsep=0pt}
+\newcommand{\heading}[1]{\par\vspace{13pt}{\large\bfseries\color{accent}#1}\par\vspace{2pt}{\color{accent}\hrule}\vspace{5pt}}
+\newcommand{\entry}[2]{\par\textbf{#1}\hfill{\small #2}\par}
+\newcommand{\skill}[2]{\par\makebox[37mm][l]{\textbf{#1}}#2\par}
+\newcommand{\movies}[1]{\entry{MoviesDB -- #1}{\href{https://moviesdb.yasv.win/}{Live site}\quad\href{https://github.com/Movies-DataBase}{GitHub}}}
+\begin{document}
+\color{ink}\raggedright
+{\Huge\bfseries Yashasvi}\hfill{\large\bfseries\color{accent}DevOps Engineer}\par
+\vspace{5pt}
+{\small +91 8540904380 \hfill\href{mailto:kmryashasvi@gmail.com}{kmryashasvi@gmail.com}\hfill
+\href{https://www.linkedin.com/in/kmryashasvi}{linkedin.com/in/kmryashasvi}\hfill
+\href{https://www.yasv.win}{www.yasv.win}}\par
+\vspace{13pt}
+Engineer with two years of experience delivering and supporting enterprise applications. Cut deployment time by 40\% across three environments and improved API performance for services handling over 50,000 requests a day.
+\heading{Technical Skills}
+\skill{Cloud \& IaC}{AWS, Azure, Terraform, Linux}
+\skill{Delivery}{Docker, GitHub Actions, CI/CD, Git, Maven}
+\skill{Automation}{Python, Bash, SQL, Java}
+\skill{Operations}{Logging, monitoring, PM2, Apache HTTP Server, Redis, PostgreSQL}
+\heading{Experience}
+\entry{Tata Consultancy Services \enspace / \enspace Full-Stack Developer}{Jan 2025 -- Present}
+\begin{itemize}
+\item Containerized eight applications with Docker and built GitHub Actions pipelines for development, staging and production on AWS and Azure. Reduced deployment time by 40\%.
+\item Cut p95 API latency from 450 ms to 270 ms and reduced database load by 35\% using the cache-aside pattern with Redis and PostgreSQL indexes.
+\item Troubleshot deployment and integration failures with engineering and QA teams across a platform serving more than 50,000 daily API requests.
+\item Used LLM-assisted analysis to automate parts of the SonarQube remediation workflow. Resolved over 2,000 findings and reduced reported technical debt by 90\%.
+\end{itemize}
+\vspace{3pt}
+\entry{Vandhana International Pvt. Ltd. \enspace / \enspace Service Engineer}{May 2024 -- Aug 2024}
+\begin{itemize}
+\item Used Python to validate Indian Railways track infrastructure data and resolve discrepancies before integrating the records into the target system.
+\end{itemize}
+\heading{Projects}
+\movies{Microservice deployment}
+\begin{itemize}
+\item Deployed four independently releasable services for the web interface, authentication, movie management and recommendations using Docker and GitHub Actions.
+\item Cached responses from the OMDb API, achieving an 85\% cache hit rate and reducing repeat request latency from 350 ms to 15 ms.
+\end{itemize}
+\vspace{3pt}
+\entry{Linux server operations guide}{Node.js, PM2, Apache}
+\begin{itemize}
+\item Documented how to inspect service logs, restart Node.js processes and restore them automatically after a server reboot. Included checks for Apache status and Java service ports.
+\end{itemize}
+\heading{Education}
+\entry{Gati Shakti Vishwavidyalaya, Vadodara}{May 2020 -- Apr 2024}
+B.Tech in Electronics and Communication Engineering \enspace / \enspace CGPA 8.02
+\heading{Certifications}
+\entry{Claude Certified Developer -- Foundations (CCDV-F), Anthropic}{Dec 2026}
+\entry{GitHub Copilot Certification (GH-300), GitHub}{Jun 2026}
+\end{document}
