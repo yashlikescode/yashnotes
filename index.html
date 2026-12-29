@@ -1,0 +1,736 @@
+<!doctype html>
+<!-- Open directly, refresh this snapshot with python3 serve.py --build,
+     or run python3 serve.py to rescan the directory on every page load. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yashnotes</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d8969' rx='8'/%3E%3Cpath d='M6 8q5-1 10 2 5-3 10-2v14q-5-1-10 2-5-3-10-2zM16 10v14' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg:#fff; --side:#f7f9fa; --ink:#1a232d; --muted:#63707e; --faint:#89939f;
+  --line:#e8ecef; --border:#dfe4e8; --hover:#f5f8f9; --active:#dff3eb; --accent:#087656;
+  --nav:252px; --bar:72px; --pad:clamp(24px,3.4vw,64px); --shadow:0 6px 24px #12233412;
+  font:14px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color:var(--ink); background:var(--bg);
+}
+:root.dark {
+  color-scheme:dark; --bg:#151b21; --side:#11161b; --ink:#edf2f6; --muted:#afb9c3;
+  --faint:#939fab; --line:#29313a; --border:#37424c; --hover:#202831; --active:#17392f;
+  --accent:#64dcb6; --shadow:0 6px 24px #0004;
+}
+* {box-sizing:border-box}
+body,h1,p {margin:0}
+a,button,input {color:inherit; font:inherit}
+a {text-decoration:none}
+button {border:none; padding:0; background:none; cursor:pointer}
+a,button {touch-action:manipulation}
+button:hover,.icon-button:hover {color:var(--ink)}
+:focus-visible {outline:2px solid var(--accent); outline-offset:1px}
+svg {height:18px; width:18px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8;
+  stroke-linecap:round; stroke-linejoin:round; vertical-align:middle}
+[hidden] {display:none!important}
+.icon-button {width:34px; height:34px; border-radius:7px; color:var(--muted); display:grid; place-items:center; flex:none}
+.icon-button:hover, .nav-link:hover, .branch:hover, .menu button:hover {background:var(--hover)}
+.ellipsis {display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+aside {
+  position:fixed; inset:0 auto 0 0; z-index:5; width:var(--nav); background:var(--side);
+  border-right:1px solid var(--line); display:flex; flex-direction:column;
+}
+.brand {display:flex; align-items:center; gap:11px; padding:0 24px; min-height:var(--bar);
+  font-size:20px; font-weight:700; letter-spacing:-.8px}
+.logo {width:33px; height:33px; display:grid; place-items:center; color:white;
+  background:linear-gradient(145deg,#18ac83,#067c60); border-radius:9px; box-shadow:inset 0 0 0 1px #005e4314}
+.logo svg {width:22px; height:22px; stroke-width:2}
+.shortcuts {padding:18px 14px 20px; display:grid; gap:4px}
+.nav-link,.branch {display:flex; align-items:center; min-height:39px; gap:12px; font-weight:500;
+  border-radius:7px; color:var(--muted); padding:0 13px}
+.nav-link:hover,.branch:hover {color:var(--ink); background:var(--line)}
+[aria-current="page"] {background:var(--active); color:var(--accent); font-weight:600}
+.tree-label {border-top:1px solid var(--border); padding:23px 6px 12px; margin:0 21px;
+  text-transform:uppercase; letter-spacing:1.3px; color:var(--muted); font-size:11px; font-weight:650}
+#tree {overflow:auto; padding:0 13px 18px; flex:1; scrollbar-width:thin; scrollbar-color:var(--border) transparent}
+.branch {min-height:36px; padding:0 8px 0 4px; font-size:13px; gap:2px}
+.branch a {display:flex; flex:1; min-width:0; gap:10px; align-items:center; align-self:stretch}
+.branch a svg {width:16px; height:16px}
+.branch button,.spacer {display:grid; place-items:center; width:22px; height:30px; flex:none}
+.branch button svg {width:14px; height:14px}
+.branch [aria-expanded=true] svg {transform:rotate(90deg)}
+.children {margin-left:15px; padding-left:4px; border-left:1px solid var(--border)}
+footer {display:flex; gap:10px; align-items:center; padding:20px 24px; color:var(--muted);
+  font-size:12px; border-top:1px solid var(--line)}
+footer svg {width:17px}
+#shade,#close-nav {display:none}
+main {margin-left:var(--nav)}
+@media(min-width:851px) {
+  .collapsed aside {display:none}
+  .collapsed main {margin-left:0}
+}
+header {position:sticky; top:0; background:var(--bg); z-index:3; height:var(--bar);
+  display:flex; align-items:center; padding:0 var(--pad); gap:16px; border-bottom:1px solid var(--line)}
+#toggle {margin-left:-8px}
+#toggle svg,#theme svg {height:20px; width:20px}
+#crumbs {display:flex; overflow:auto; gap:11px; flex:1; align-items:center; font-size:13px;
+  scrollbar-width:none; color:var(--muted); white-space:nowrap; padding:3px 0 3px 18px; border-left:1px solid var(--border)}
+#crumbs svg {height:14px; width:14px; color:var(--faint)}
+#crumbs a {display:flex; align-items:center; gap:9px; font-weight:500}
+#crumbs a svg {height:17px; width:17px; color:inherit}
+#crumbs a:last-child {color:var(--ink)}
+#crumbs a:hover,.entry:hover .filename {color:var(--accent)}
+.search {display:flex; align-items:center; flex:none; width:min(27vw,320px); gap:10px; color:var(--muted);
+  border:1px solid var(--border); border-radius:9px; padding:0 10px 0 13px; height:38px; background:var(--side)}
+.search:focus-within {border-color:var(--accent); box-shadow:0 0 0 3px var(--active)}
+#search {background:none; font-size:13px; outline:none; border:0; width:100%; min-width:0; padding:0; color:var(--ink)}
+#search::placeholder {color:var(--muted)}
+kbd {border:1px solid var(--border); background:var(--bg); border-radius:5px; font-size:12px;
+  width:20px; height:21px; display:grid; place-items:center; flex:none}
+#search:not(:placeholder-shown)+kbd {display:none}
+section {max-width:1480px; margin:auto; padding:0 var(--pad) 60px}
+.heading,.actions,.switch,#sort {display:flex; align-items:center}
+.heading {justify-content:space-between; gap:20px; padding:34px 0 27px}
+.heading>div:first-child {min-width:0}
+h1 {font-size:29px; font-weight:650; letter-spacing:-1px; line-height:1.25; overflow-wrap:anywhere}
+#count {color:var(--muted); margin-top:7px; font-size:13px}
+.actions {position:relative; gap:12px; flex:none}
+.switch,#sort {border:1px solid var(--border); border-radius:8px; padding:3px; height:36px; box-shadow:0 1px 2px #10282006}
+.switch .icon-button {width:33px; height:28px; border-radius:5px}
+.switch [aria-pressed=true] {color:var(--accent); background:var(--active)}
+#sort {font-weight:500; font-size:13px; gap:9px; padding:0 11px}
+#sort:hover {background:var(--hover)}
+#sort svg {height:16px; width:16px}
+#sort svg:last-child {height:14px; width:14px}
+.menu {position:absolute; top:43px; right:86px; background:var(--bg); z-index:2; width:180px;
+  border:1px solid var(--border); box-shadow:var(--shadow); border-radius:10px; padding:5px}
+.menu button {display:flex; align-items:center; justify-content:space-between; width:100%; padding:10px;
+  border-radius:6px; font-size:13px}
+.menu svg {color:var(--accent); height:16px}
+.columns,.entry {display:grid; grid-template-columns:minmax(0,1fr) 16% 22% 13% 36px; align-items:center;
+  padding:0 12px 0 15px; gap:6px; border-bottom:1px solid var(--line)}
+.columns {height:40px; background:var(--side); border-radius:8px 8px 0 0; font-size:12px; font-weight:550; color:var(--muted)}
+.columns button {display:flex; align-items:center; gap:6px; justify-self:start; height:100%}
+.columns [aria-pressed=true] {color:var(--ink)}
+.columns svg {height:14px; width:14px; color:var(--accent); stroke-width:2.3}
+.entry {min-height:55px; position:relative; color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums}
+.entry:hover {background:var(--hover)}
+.entry a {display:flex; align-items:center; padding:11px 0; min-width:0; gap:13px; color:var(--ink)}
+.entry a::after {content:""; position:absolute; inset:0}
+.entry a>svg {width:24px; height:24px}
+.filename {font-size:14px; font-weight:500; line-height:22px}
+.path {font-size:12px; margin-top:1px; color:var(--muted)}
+.star {position:relative; justify-self:end; color:var(--faint)}
+.star svg {width:16px; height:16px; stroke-width:1.6}
+.star:hover,.star[aria-pressed=true] {color:#dc9415}
+.star[aria-pressed=true] svg {fill:#ffca55}
+.grid {display:grid; grid-template-columns:repeat(auto-fill,minmax(186px,1fr)); gap:14px}
+.grid .entry {display:flex; align-items:start; flex-direction:column; border:1px solid var(--border);
+  border-radius:10px; padding:17px; gap:6px}
+.grid a {flex-direction:column; align-items:start; padding:0; width:100%; gap:11px}
+.grid a>svg {width:36px; height:36px}
+.grid a>span {max-width:100%}
+.grid .filename {white-space:normal; overflow-wrap:anywhere}
+.grid .star {position:absolute; right:7px; top:8px}
+.grid .date,.grid .size {display:none}
+.empty {color:var(--muted); text-align:center; padding:72px 10px; grid-column:1/-1}
+@media(max-width:1000px) {
+  :root {--nav:224px}
+  .columns,.entry {grid-template-columns:minmax(0,1fr) 15% 22% 14% 32px}
+}
+@media(max-width:850px) {
+  :root {--nav:264px; --bar:62px; --pad:22px}
+  main {margin:0}
+  aside {display:none}
+  .open aside {display:flex}
+  .open #shade {display:block; position:fixed; inset:0; background:#0d182954; z-index:4}
+  #close-nav {display:grid; position:absolute; top:14px; right:12px}
+  .search {width:36vw}
+}
+@media(max-width:620px) {
+  :root {--pad:16px}
+  header {gap:10px; flex-wrap:wrap; height:auto; padding-block:10px}
+  #theme {margin-right:-8px}
+  #crumbs {order:4; flex-basis:100%; border:0; padding:4px 0}
+  .search {flex:1}
+  kbd,.date,.size,#sort span,#sort svg:last-child {display:none}
+  h1 {font-size:23px}
+  .heading {gap:12px; padding:24px 0 20px}
+  .actions {gap:8px}
+  #sort {padding:0 9px}
+  .columns,.entry {padding:0 2px 0 8px; grid-template-columns:minmax(0,1fr) 70px 32px}
+  .columns button:nth-child(n+3) {display:none}
+  .entry a {gap:10px}
+  .entry .filename {white-space:normal; overflow-wrap:anywhere}
+  .grid {grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  .grid .entry {padding:12px}
+  .menu {right:0}
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="tab" x2="0" y2="1"><stop stop-color="#11a97a"/><stop offset="1" stop-color="#07875f"/></linearGradient>
+  <linearGradient id="front" x2=".2" y2="1"><stop stop-color="#53d3a4"/><stop offset="1" stop-color="#25b789"/></linearGradient>
+</defs>
+<symbol id="folder" viewBox="0 0 24 24" stroke="none">
+  <path fill="url(#tab)" d="M1 6a2.4 2.4 0 0 1 2.4-2.4H9c1.6 0 2.5 2.6 4.1 2.6h7.5A2.4 2.4 0 0 1 23 8.6v9.5a2.4 2.4 0 0 1-2.4 2.4H3.4A2.4 2.4 0 0 1 1 18.1z"/>
+  <rect x="3" y="7.9" width="18" height="6" rx="1" fill="#d5f9e8"/>
+  <rect x="1" y="9" width="22" height="11.5" rx="2.2" fill="url(#front)"/>
+</symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4.5v15Q7 18 12 21q5-3 10-1.5v-15Q16 3 12 6v15"/></symbol>
+<symbol id="panel" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="17" rx="3"/><path d="M9 4v16"/></symbol>
+<symbol id="outline" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="files" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.5 7.2 1-5.2 5 1.3 7.1-6.4-3.4-6.4 3.4 1.3-7.1-5.2-5 7.2-1z"/></symbol>
+<symbol id="drive" viewBox="0 0 24 24"><rect x="2" y="12" width="20" height="8" rx="2"/><path d="m2 14 3-9q.4-1 2-1h10q1.6 0 2 1l3 9M6 16h.1M10 16h.1"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-8 9 8v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="magnify" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 13a9.4 9.4 0 1 1-10-10A8 8 0 0 0 21 13z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+<symbol id="sort-icon" viewBox="0 0 24 24"><path d="M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4"/></symbol>
+<symbol id="list-icon" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5" stroke-width="2.2"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 4a2 2 0 0 1 2-2h7l6 6v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM14 2v6h6M9 13h7M9 17h5"/></symbol>
+<symbol id="image" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m5 21 10-10 6.5 6.5"/></symbol>
+</svg>
+<div id="shade"></div>
+<aside>
+  <a class="brand" href="#/"><span class="logo"><svg><use href="#book"/></svg></span>Yashnotes</a>
+  <button class="icon-button" id="close-nav" aria-label="Close sidebar"><svg><use href="#close"/></svg></button>
+  <nav class="shortcuts" aria-label="Library">
+    <a class="nav-link" href="#/"><svg><use href="#files"/></svg>All files</a>
+    <a class="nav-link" href="#recent"><svg><use href="#clock"/></svg>Recent</a>
+    <a class="nav-link" href="#starred"><svg><use href="#star"/></svg>Starred</a>
+  </nav>
+  <div class="tree-label">Folders</div>
+  <nav id="tree" aria-label="Folders"></nav>
+  <footer><svg><use href="#drive"/></svg><span id="totals"></span></footer>
+</aside>
+<main>
+  <header>
+    <button class="icon-button" id="toggle" aria-label="Toggle sidebar" title="Toggle sidebar"><svg><use href="#panel"/></svg></button>
+    <nav id="crumbs" aria-label="Path"></nav>
+    <label class="search"><svg><use href="#magnify"/></svg>
+      <input id="search" type="search" placeholder="Search all files" aria-label="Search all files" autocomplete="off" spellcheck="false"><kbd>/</kbd>
+    </label>
+    <button class="icon-button" id="theme" title="Toggle dark mode" aria-label="Toggle dark mode"><svg><use href="#moon"/></svg></button>
+  </header>
+  <section>
+    <div class="heading">
+      <div><h1></h1><p id="count" aria-live="polite"></p></div>
+      <div class="actions">
+        <button id="sort" aria-controls="sort-menu" aria-expanded="false" aria-label="Sort by"><svg><use href="#sort-icon"/></svg><span>Sort by</span><svg><use href="#down"/></svg></button>
+        <div class="menu" id="sort-menu" hidden></div>
+        <div class="switch">
+          <button class="icon-button" id="list" title="List view" aria-label="List view"><svg><use href="#list-icon"/></svg></button>
+          <button class="icon-button" id="grid" title="Grid view" aria-label="Grid view"><svg><use href="#files"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="columns"></div>
+    <div id="listing"></div>
+    <noscript>Enable JavaScript to browse this directory.</noscript>
+  </section>
+</main>
+<script id="entries" type="application/json">
+[
+["AI", null, 1785379732],
+["AI/AI.md", 25, 1784909381],
+["AI/Claude", null, 1785379745],
+["AI/Claude/Claude_Module_1.md", 1085, 1785379812],
+["AI/Ollama.md", 2410, 1784909381],
+["Backend", null, 1786167031],
+["Backend/ASP.NET Core", null, 1784909381],
+["Backend/ASP.NET Core/InterviewQuestions.md", 22225, 1784909381],
+["Backend/Fast API", null, 1786167041],
+["Backend/Fast API/Basics.md", 578, 1786167761],
+["Bash", null, 1791197697],
+["Bash/application.log", 936, 1790908093],
+["Bash/awk.sh", 60, 1790775647],
+["Bash/bash.ipynb", 411039, 1791193586],
+["Bash/error.log", 71, 1790875534],
+["Bash/file.csv", 78, 1790824641],
+["Bash/file.txt", 78, 1790824318],
+["Bash/file2.txt", 80, 1790824372],
+["Bash/gr.ipynb", 3300, 1791198711],
+["Bash/Linux_2k.log", 214486, 1791197697],
+["Bash/temp", null, 1791127494],
+["Bash/temp/temp-dir", null, 1791127504],
+["Bash/temp/temp-dir/temp-dir-file.txt", 0, 1791127504],
+["Bash/temp/temp-int", 0, 1791127487],
+["Bash/temp-find.md", 25991, 1791122134],
+["C++", null, 1784909381],
+["C++/C++ Old Notes.pdf", 4869524, 1784909381],
+["C++/NotesCpp.md", 35, 1784909381],
+["Cloud", null, 1784909381],
+["Cloud/AWS", null, 1784909381],
+["Cloud/AWS/1.S3.md", 3851, 1784909381],
+["Cloud/AWS/Target_JD_Strategy", null, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/AmazonGenAICourse.md", 8052, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/Classification.md", 2331, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-1.png", 55274, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-10.png", 30457, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-11.png", 31072, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-12.png", 41483, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-13.png", 41683, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-14.png", 78133, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-15.png", 249373, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-16.png", 153172, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-17.png", 36530, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-18.png", 24578, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-19.png", 103395, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-2.png", 58524, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-20.png", 68448, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-21.png", 75637, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-22.png", 30072, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-23.png", 65900, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-24.png", 43345, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-25.png", 60049, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-26.png", 55308, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-27.png", 46229, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-28.png", 27671, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-29.png", 34011, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-3.png", 44106, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-30.png", 20490, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-31.png", 70748, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-32.png", 52110, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-33.png", 60706, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-34.png", 44235, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-35.png", 56568, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-36.png", 69393, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-37.png", 94220, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-38.png", 80801, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-39.png", 120726, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-4.png", 48397, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-40.png", 141012, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-41.png", 55877, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-42.png", 60736, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-43.png", 75746, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-44.png", 61518, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-45.png", 49520, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-46.png", 67556, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-47.png", 29023, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-48.png", 55824, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-49.png", 34552, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-5.png", 44166, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-50.png", 28078, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-51.png", 30428, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-52.png", 15649, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-53.png", 39355, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-54.png", 29176, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-55.png", 59596, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-56.png", 71975, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-57.png", 38771, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-58.png", 67921, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-59.png", 29975, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-6.png", 77419, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-60.png", 36862, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-61.png", 31289, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-62.png", 16914, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-63.png", 50201, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-64.png", 48150, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-65.png", 17127, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-66.png", 25170, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-67.png", 66196, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-68.png", 82463, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-69.png", 19980, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-7.png", 31673, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-70.png", 50729, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-71.png", 41510, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-8.png", 34000, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image-9.png", 30150, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/image.png", 62632, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/LearningPlan.md", 5407, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/MockQuestions.md", 7496, 1784909381],
+["Cloud/AWS/Target_JD_Strategy/Topics.md", 4010, 1784909381],
+["Cooking", null, 1784952120],
+["Cooking/Aalu_Gobhi_Dry.md", 1355, 1784909381],
+["Cooking/Aalu_Matar_Curry.md", 327, 1784909381],
+["Cooking/Boondi_Raita.md", 425, 1784909381],
+["Cooking/Chicken.md", 1602, 1785047326],
+["Cooking/Jackfruit_Sabji.md", 841, 1784909381],
+["Cooking/Litti.md", 90, 1784909381],
+["Cooking/Paratha.md", 93, 1784909381],
+["Cooking/Tahri.md", 343, 1784960875],
+["Database", null, 1784909381],
+["Database/MongoDB", null, 1784909381],
+["Database/MongoDB/SetupMongo.md", 1366, 1784909381],
+["Docker", null, 1785554399],
+["Docker/Docker.md", 1714, 1785554413],
+["Docker/image_1.png", 386601, 1785554394],
+["DSA", null, 1784909381],
+["DSA/Algorithms Old Notes.pdf", 3763383, 1784909381],
+["DSA/Competitive Programmer's Handbook.pdf", 1099959, 1784909381],
+["Frontend", null, 1784909381],
+["Frontend/Angular", null, 1784909381],
+["Frontend/Angular/AngularBasicCLI.md", 128, 1784909381],
+["Git", null, 1784909381],
+["Git/Adding_Remote_Repo.md", 275, 1784909381],
+["Git/Git_Basics.md", 70, 1784909381],
+["Git/GithubSSH.md", 1363, 1784909381],
+["Interview Questions Dump", null, 1798525623],
+["Interview Questions Dump/angular-questions.md", 5124, 1784909381],
+["Interview Questions Dump/api-optimization.md", 3053, 1784909381],
+["Interview Questions Dump/collections.html", 47444, 1798525889],
+["Interview Questions Dump/Introduction.md", 477, 1791190952],
+["Interview Questions Dump/java-important-data-structures.md", 4040, 1784909381],
+["Interview Questions Dump/prapration.prompt.md", 616, 1798452169],
+["Interview Questions Dump/react-questions.md", 65190, 1784909381],
+["Interview Questions Dump/roadmap-sh.md", 400, 1784909381],
+["Interview Questions Dump/Seclore_Java", null, 1798476477],
+["Interview Questions Dump/Seclore_Java/detailed.html", 574672, 1798463726],
+["Interview Questions Dump/Seclore_Java/Gemini_Advice.md", 7012, 1798451853],
+["Interview Questions Dump/Seclore_Java/index.html", 311949, 1798463726],
+["Interview Questions Dump/Seclore_Java/Java_JD.md", 6210, 1798451950],
+["Interview Questions Dump/Seclore_Java/java_videos.md", 135, 1798476502],
+["Interview Questions Dump/spring-boot-questions.md", 73596, 1784909381],
+["Java", null, 1784909381],
+["Java/Java Old Notes.pdf", 2088662, 1784909381],
+["Java/NotesJava.md", 23, 1784909381],
+["Linux", null, 1784909381],
+["Linux/Ethical Hacking FreeCodeCamp", null, 1784909381],
+["Linux/Ethical Hacking FreeCodeCamp/NMAP.md", 167, 1784909381],
+["Linux/Linux_Basics.md", 2582, 1784909868],
+["Linux/Server", null, 1784909381],
+["Linux/Server/ApacheServer", null, 1784909381],
+["Linux/Server/ApacheServer/ApacheServer.md", 57, 1784909381],
+["Linux/Server/JavaServer", null, 1784909381],
+["Linux/Server/JavaServer/JavaServer.md", 83, 1784909381],
+["Linux/Server/NodeServer", null, 1784909381],
+["Linux/Server/NodeServer/NodeBasics.md", 497, 1784909381],
+["Linux/Server/ssh", null, 1784909381],
+["Linux/Server/ssh/ssh.md", 89, 1784909381],
+["Linux/Server/ssl", null, 1784909381],
+["Linux/Server/ssl/certbot.md", 118, 1784909381],
+["Markdown_Basics.md", 1119, 1784909381],
+["PlayStore", null, 1794716536],
+["PlayStore/AppArtifactGenerator.agent.md", 1830, 1789798340],
+["PlayStore/PlayStore-Screenshots.prompt.md", 1253, 1784909382],
+["PlayStore/PlayStore-Texts.prompt.md", 284, 1784909382],
+["PlayStore/PlayStoreDetails.txt", 717, 1796393630],
+["Programming Languages", null, 1790701255],
+["Programming Languages/C Old Notes.pdf", 6587787, 1784909381],
+["Programming Languages/Kotlin Old Notes.pdf", 2772919, 1784909382],
+["push.cmd", 112, 1784909382],
+["push.sh", 124, 1791133580],
+["Python", null, 1790946954],
+["Python/Data Structures.ipynb", 31130, 1791083194],
+["Python/file.txt", 28, 1790946965],
+["Python/Graviton_Python_Interview_Notes.md", 51067, 1790647562],
+["Python/Python.md", 53095, 1790603787],
+["Redis.md", 0, 1784910130],
+["Resume", null, 1798356341],
+["Resume/Yash_CyberSecurity_1.pdf", 55504, 1798356341],
+["Resume/Yash_CyberSecurity_1.tex", 3934, 1798356334],
+["Resume/Yash_DevOps_1.pdf", 55132, 1798356341],
+["Resume/Yash_DevOps_1.tex", 3906, 1798356334],
+["Resume/Yash_FDE_2.aux", 926, 1798356106],
+["Resume/Yash_FDE_2.fdb_latexmk", 12127, 1798356106],
+["Resume/Yash_FDE_2.fls", 12357, 1798356106],
+["Resume/Yash_FDE_2.log", 21295, 1798356106],
+["Resume/Yash_FDE_2.out", 581, 1798356106],
+["Resume/Yash_FDE_2.pdf", 137777, 1798356106],
+["Resume/Yash_FDE_2.synctex.gz", 13334, 1798356106],
+["Resume/Yash_FDE_2.tex", 7615, 1798356105],
+["Resume/Yash_FullStack_.net_1.1.aux", 926, 1798355691],
+["Resume/Yash_FullStack_.net_1.1.fdb_latexmk", 12175, 1798355691],
+["Resume/Yash_FullStack_.net_1.1.fls", 12440, 1798355691],
+["Resume/Yash_FullStack_.net_1.1.log", 20895, 1798355691],
+["Resume/Yash_FullStack_.net_1.1.out", 581, 1798355691],
+["Resume/Yash_FullStack_.net_1.1.pdf", 138936, 1798355691],
+["Resume/Yash_FullStack_.net_1.1.synctex.gz", 12323, 1798355691],
+["Resume/Yash_FullStack_.net_1.1.tex", 7680, 1798355605],
+["Resume/Yash_FullStack_.net_1.aux", 926, 1798355606],
+["Resume/Yash_FullStack_.net_1.fdb_latexmk", 12153, 1798355606],
+["Resume/Yash_FullStack_.net_1.fls", 12406, 1798355606],
+["Resume/Yash_FullStack_.net_1.log", 20875, 1798355606],
+["Resume/Yash_FullStack_.net_1.out", 581, 1798355606],
+["Resume/Yash_FullStack_.net_1.synctex.gz", 12320, 1798355606],
+["Resume/Yash_FullStack_fastAPI_1.fdb_latexmk", 15068, 1798354488],
+["Resume/Yash_FullStack_fastAPI_1.fls", 15651, 1798354488],
+["Resume/Yash_FullStack_fastAPI_1.pdf", 137804, 1798355043],
+["Resume/Yash_FullStack_fastAPI_1.tex", 6936, 1798354870],
+["Resume/Yash_FullStack_fastAPI_1.upa", 0, 1798355043],
+["Resume/Yash_FullStack_fastAPI_1.upb", 0, 1798355043],
+["Resume/Yash_FullStack_node_1.fdb_latexmk", 11813, 1798166605],
+["Resume/Yash_FullStack_node_1.fls", 11989, 1798166605],
+["Resume/Yash_FullStack_node_1.pdf", 159099, 1798355042],
+["Resume/Yash_FullStack_node_1.tex", 7527, 1798354866],
+["Resume/Yash_FullStack_Spring_6.4.fdb_latexmk", 12196, 1798046098],
+["Resume/Yash_FullStack_Spring_6.4.fls", 12474, 1798046098],
+["Resume/Yash_FullStack_Spring_6.4.pdf", 137754, 1798355044],
+["Resume/Yash_FullStack_Spring_6.4.tex", 6942, 1798046083],
+["Shopify", null, 1784909382],
+["Shopify/JobDescriptionShopify.md", 1970, 1784909382],
+["Shopify/LearningPlan.md", 3325, 1784909382],
+["System Design", null, 1784909382],
+["System Design/0. Introduction.md", 1391, 1784909382],
+["System Design/1. Networking Basics.md", 2006, 1784909382],
+["System Design/2. API Design", 0, 1784909382],
+["System Design/image-1.png", 822246, 1784909382],
+["System Design/image-2.png", 822246, 1784909382],
+["System Design/image-3.png", 207134, 1784909382],
+["System Design/image-4.png", 217766, 1784909382],
+["System Design/image-5.png", 340384, 1784909382],
+["System Design/image-6.png", 157378, 1784909382],
+["System Design/image-7.png", 486476, 1784909382],
+["System Design/image-8.png", 178772, 1784909382],
+["System Design/image.png", 822246, 1784909382],
+["Tmux.md", 1904, 1784989383],
+["Workout.md", 152, 1784909382]
+]
+</script>
+<script>
+"use strict";
+const $ = selector => document.querySelector(selector);
+const escapeHTML = text => text.replaceAll("&","&amp;").replaceAll("<","&lt;")
+  .replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const encodePath = path => path.split("/").map(encodeURIComponent).join("/");
+const icon = id => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>';
+const collator = new Intl.Collator("en", {numeric:true, sensitivity:"base"});
+const dateFormat = new Intl.DateTimeFormat("en-US", {month:"short", day:"numeric", year:"numeric"});
+const labels = {name:"Name", items:"Items", date:"Last modified", size:"Size"};
+const root = {path:"", name:"All files", folder:true, children:[], size:0};
+const byPath = new Map([["",root]]);
+const entries = JSON.parse($("#entries").textContent).map(([path, bytes, date]) => {
+  const split = path.lastIndexOf("/") + 1;
+  const entry = {
+    path, name:path.slice(split), parent:byPath.get(path.slice(0,split).replace(/\/$/,"")),
+    folder:bytes === null, children:[], date, size:bytes ?? 0
+  };
+  entry.parent.children.push(entry);
+  byPath.set(path,entry);
+  return entry;
+});
+// The snapshot is in parent-first order. Sum file sizes from the leaves up.
+for (const e of entries.slice().reverse()) {
+  e.items = e.children.length;
+  e.parent.size += e.size;
+}
+
+function preference(key, fallback) {
+  try { return JSON.parse(localStorage.getItem("yashnotes." + key)) ?? fallback; }
+  catch { return fallback; }
+}
+function save(key,value) {
+  try { localStorage.setItem("yashnotes." + key, JSON.stringify(value)); }
+  catch { /* Preferences still work for this session when storage is disabled. */ }
+}
+
+const stars = new Set(preference("stars", []));
+const expanded = new Set();
+let grid = preference("grid",false);
+let sortKey = "name", direction = 1;
+let current = root, mode = "folder", visible = [];
+const search = $("#search");
+const narrow = matchMedia("(max-width:850px)");
+
+function summary(rows) {
+  const dirs = rows.filter(e => e.folder).length;
+  const files = rows.length - dirs;
+  return dirs + " folder" + (dirs === 1 ? "" : "s") + " · " + files + " file" + (files === 1 ? "" : "s");
+}
+$("#totals").textContent = summary(entries);
+function sizeText(bytes) {
+  if (bytes < 1024) return bytes + " B";
+  const unit = Math.min(4,Math.floor(Math.log(bytes)/Math.log(1024)));
+  return Number((bytes/1024**unit).toFixed(1)) + " " + ["B","KB","MB","GB","TB"][unit];
+}
+function treeHTML(parent) {
+  return parent.children.filter(e => e.folder).sort((a,b) => collator.compare(a.name,b.name)).map(e => {
+    const open = expanded.has(e.path);
+    const name = escapeHTML(e.name), path = encodePath(e.path);
+    const toggle = e.children.some(child => child.folder)
+      ? `<button data-path="${path}" aria-expanded="${open}" aria-label="Toggle ${name}">${icon("right")}</button>`
+      : '<span class="spacer"></span>';
+    return `<div class="branch" ${e === current ? 'aria-current="page"' : ""}>${toggle}
+      <a href="#/${path}" title="${name}">${icon("outline")}<span class="ellipsis">${name}</span></a></div>`
+      + (open ? '<div class="children">' + treeHTML(e) + '</div>' : "");
+  }).join("");
+}
+function renderTree() {
+  $("#tree").innerHTML = treeHTML(root);
+  for (const a of document.querySelectorAll(".nav-link")) {
+    if (a.hash === (current === root ? "#/" : "#" + mode)) a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  }
+}
+$("#tree").onclick = event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  const path = decodeURIComponent(button.dataset.path);
+  if (expanded.has(path)) expanded.delete(path);
+  else expanded.add(path);
+  renderTree();
+  Array.from($("#tree").querySelectorAll("button")).find(b => b.dataset.path === button.dataset.path)
+    ?.focus({preventScroll:true});
+};
+
+function fileIcon(entry) {
+  if (entry.folder) return icon("folder");
+  const ext = entry.name.split(".").pop().toLowerCase();
+  if (["png","jpg","jpeg","gif","svg","webp"].includes(ext)) return icon("image");
+  return icon("file");
+}
+function row(e) {
+  const path = encodePath(e.path);
+  const href = e.folder ? "#/" + path : "./" + path;
+  const desc = e.folder ? e.items + (e.items === 1 ? " item" : " items") : sizeText(e.size);
+  const starred = stars.has(e.path);
+  const parent = mode !== "folder"
+    ? `<span class="path ellipsis">${escapeHTML(e.parent.path || "All files")}</span>` : "";
+  return `<div class="entry">
+    <a href="${href}" title="${escapeHTML(e.path)}">${fileIcon(e)}
+      <span class="ellipsis"><span class="filename ellipsis">${escapeHTML(e.name)}</span>${parent}</span>
+    </a>
+    <span>${grid ? desc : e.folder ? e.items : "—"}</span>
+    <span class="date">${dateFormat.format(1000*e.date)}</span>
+    <span class="size">${sizeText(e.size)}</span>
+    <button class="icon-button star" data-path="${path}" aria-pressed="${starred}"
+      aria-label="Star ${escapeHTML(e.name)}" title="${starred ? "Remove from starred" : "Add to starred"}">${icon("star")}</button>
+  </div>`;
+}
+function renderRows() {
+  $(".columns").hidden = grid;
+  $("#grid").setAttribute("aria-pressed",grid);
+  $("#list").setAttribute("aria-pressed",!grid);
+  $("#listing").classList.toggle("grid",grid);
+  const buttons = Object.entries(labels).map(([key,label]) =>
+    `<button data-key="${key}" aria-pressed="${sortKey === key}">${label}
+       ${sortKey === key ? '<svg style="transform:rotate(' + (direction === 1 ? 0 : 180) + 'deg)"><use href="#up"/></svg>' : ""}
+     </button>`).join("");
+  $(".columns").innerHTML = $("#sort-menu").innerHTML = buttons;
+  visible.sort((a,b) => {
+    if (a.folder !== b.folder && sortKey === "name") return a.folder ? -1 : 1;
+    const nameOrder = collator.compare(a.name,b.name);
+    return sortKey === "name" ? direction * nameOrder : direction * (a[sortKey]-b[sortKey]) || nameOrder;
+  });
+  const empty = {folder:"This folder is empty.", search:"No matching files or folders.",
+    recent:"No recent files.", starred:"Use the star beside a file or folder to save it here.", missing:"Folder not found."};
+  $("#listing").innerHTML = visible.map(row).join("") || '<div class="empty">' + empty[mode] + '</div>';
+}
+
+function navigate() {
+  const hash = location.hash.slice(1) || "/";
+  let route;
+  try { route = decodeURIComponent(hash.slice(1)); } catch { route = ""; }
+  const previous = mode;
+  mode = hash.startsWith("/") ? "folder" : hash.startsWith("?") ? "search"
+    : ["recent","starred"].includes(hash) ? hash : "missing";
+  current = mode === "folder" ? byPath.get(route) : null;
+  if (mode === "folder" && !current?.folder) mode = "missing";
+  if (mode !== previous && (mode === "recent" || previous === "recent")) {
+    sortKey = mode === "recent" ? "date" : "name";
+    direction = mode === "recent" ? -1 : 1;
+  }
+  const query = mode === "search" ? route : "";
+  search.value = query;
+  const names = {search:"Search results", recent:"Recent", starred:"Starred", missing:"Folder not found"};
+  const title = names[mode] || current.name;
+  document.title = title + " · Yashnotes";
+  $("h1").textContent = title;
+  const crumbs = ['<a href="#/">' + icon("home") + 'yashnotes</a>'];
+  if (mode === "folder") {
+    const parents = [];
+    for (let node = current; node !== root; node = node.parent) {
+      if (node.children.some(e => e.folder)) expanded.add(node.path);
+      parents.unshift(`<a href="#/${encodePath(node.path)}">${escapeHTML(node.name)}</a>`);
+    }
+    crumbs.push(...parents);
+    visible = current.children.slice();
+  } else {
+    crumbs.push("<span>" + title + "</span>");
+    if (mode === "starred") visible = entries.filter(e => stars.has(e.path));
+    if (mode === "recent") visible = entries.filter(e => !e.folder).sort((a,b) => b.date-a.date).slice(0,20);
+    if (mode === "search") visible = entries.filter(e => e.path.toLowerCase().includes(query.trim().toLowerCase()));
+    if (mode === "missing") visible = [];
+  }
+  $("#crumbs").innerHTML = crumbs.join(icon("right"));
+  $("#crumbs").scrollLeft = $("#crumbs").scrollWidth;
+  $("#count").textContent = mode === "recent" ? visible.length + " most recently modified files" : summary(visible);
+  renderTree();
+  renderRows();
+  window.scrollTo(0,0);
+}
+
+function showSort(open) {
+  $("#sort-menu").hidden = !open;
+  $("#sort").setAttribute("aria-expanded",open);
+}
+document.addEventListener("click", event => {
+  const target = event.target;
+  showSort(!!target.closest("#sort") && $("#sort-menu").hidden);
+  if (target.closest("a,#shade,#close-nav")) document.body.classList.remove("open");
+  const key = target.closest("button[data-key]")?.dataset.key;
+  if (key) {
+    direction = key === sortKey ? -direction : key === "name" ? 1 : -1;
+    sortKey = key;
+    renderRows();
+  }
+  const star = target.closest(".star");
+  if (star) {
+    const path = decodeURIComponent(star.dataset.path);
+    if (stars.has(path)) stars.delete(path);
+    else stars.add(path);
+    save("stars",[...stars]);
+    if (mode === "starred") {
+      visible = visible.filter(e => stars.has(e.path));
+      $("#count").textContent = summary(visible);
+      renderRows();
+    } else {
+      star.setAttribute("aria-pressed",stars.has(path));
+      star.title = stars.has(path) ? "Remove from starred" : "Add to starred";
+    }
+  }
+});
+$(".switch").onclick = event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  grid = button.id === "grid";
+  save("grid",grid);
+  renderRows();
+};
+function theme(dark) {
+  document.documentElement.classList.toggle("dark",dark);
+  $("#theme").setAttribute("aria-pressed",dark);
+  $("#theme").innerHTML = icon(dark ? "sun" : "moon");
+}
+theme(preference("dark",false));
+$("#theme").onclick = () => {
+  const dark = !document.documentElement.classList.contains("dark");
+  theme(dark);
+  save("dark",dark);
+};
+$("#toggle").onclick = () => document.body.classList.toggle(narrow.matches ? "open" : "collapsed");
+let beforeSearch = "#/";
+search.oninput = () => {
+  if (mode !== "search") beforeSearch = location.hash || "#/";
+  const next = search.value ? "#?" + encodeURIComponent(search.value) : beforeSearch;
+  if (mode === "search") history.replaceState(null,"",next);
+  else history.pushState(null,"",next);
+  navigate();
+};
+document.addEventListener("keydown", event => {
+  if (event.key === "/" && event.target !== search && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    event.preventDefault();
+    search.focus();
+  }
+  if (event.key === "Escape") {
+    showSort(false);
+    document.body.classList.remove("open");
+    if (event.target === search) {
+      search.value = "";
+      if (mode === "search") search.oninput();
+      search.blur();
+    }
+  }
+});
+window.addEventListener("hashchange",navigate);
+navigate();
+</script>
+</body>
+</html>

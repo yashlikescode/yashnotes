@@ -1,0 +1,1148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collection Atlas</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  color-scheme:light;
+  --bg:#f8fafc;--paper:#fff;--ink:#172137;--body:#415069;--muted:#64738a;--line:#dfe5ed;
+  --accent:#007b71;--soft:#e2f6f2;--tag:#eff3f8;--blue:#315eaf;--blue-bg:#eaf1ff;--amber:#925412;--amber-bg:#fff3db;
+  --num:#b05320;--word:#8050b5;--str:#017966;--fn:#2159b4;--focus:#14ad9d;
+  --top:74px;--rail:254px;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+:root.dark{
+  color-scheme:dark;
+  --bg:#111722;--paper:#192130;--ink:#edf3ff;--body:#ced7e6;--muted:#a1b1c8;--line:#303d50;
+  --accent:#56ddc9;--soft:#123d3f;--tag:#253245;--blue:#a3c5ff;--blue-bg:#223758;--amber:#ffca7a;--amber-bg:#493821;
+  --num:#ffbc87;--word:#d4abff;--str:#62e0be;--fn:#94beff;
+}
+body,h1,h2,h3,p,pre{margin:0}
+body{font:15px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select{color:inherit;font:inherit}
+button,select,a{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:none;border:none;border-radius:8px;padding:0;text-decoration:none;color:inherit}
+button:hover,a:hover{background:var(--tag);color:var(--accent)}
+button:active,a:active{opacity:.82}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+svg{display:block;flex:none}
+.icon{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:19px;height:19px}
+[hidden],.mobile{display:none!important}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar,.layout{display:flex;max-width:1440px;margin:auto}
+.bar{height:calc(var(--top) - 1px);align-items:center;padding:0 32px 0 25px;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-size:21px;letter-spacing:-.85px;font-weight:750;white-space:nowrap;min-width:calc(var(--rail) - 24px)}
+.brand svg{width:34px;height:36px}
+#searchButton{height:41px;border:1px solid var(--line);background:var(--bg);padding:0 11px 0 14px;width:min(39vw,470px);margin:0 auto;color:var(--muted);justify-content:start;font-size:14px;border-radius:10px;gap:11px}
+#searchButton:hover,.lang:hover{border-color:var(--focus)}
+kbd{font:13px var(--mono);border:1px solid var(--line);background:var(--paper);border-radius:5px;padding:3px 7px;margin-left:auto}
+.lang{position:relative;border:1px solid var(--line);border-radius:9px;height:41px;display:flex;align-items:center;gap:10px;padding:0 12px;color:var(--ink);font-weight:600;font-size:14px}
+#language{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.lang:focus-within{box-shadow:0 0 0 2px var(--focus)}
+#langName{min-width:45px}
+#langIcon svg{width:23px;height:23px}
+.lang .icon{width:16px;pointer-events:none}
+.square{width:40px;height:40px;color:var(--body);flex:none}
+.square .icon{width:21px;height:21px}
+#theme{position:relative}
+#theme:before{content:"";width:1px;height:24px;position:absolute;left:-10px;background:var(--line)}
+aside{position:sticky;top:var(--top);background:var(--paper);height:calc(100dvh - var(--top));width:var(--rail);flex:none;border-right:1px solid var(--line);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+nav{padding:20px 15px 32px}
+.navTitle{display:flex;align-items:center;justify-content:space-between;padding:4px 12px;font-weight:680;font-size:16px;letter-spacing:-.3px}
+.count{font-size:12px;line-height:22px;min-width:26px;padding:0 6px;display:inline-block;text-align:center;background:var(--tag);color:var(--body);border-radius:7px;letter-spacing:0;font-weight:600}
+h3{font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);margin:22px 12px 7px}
+nav a{width:100%;justify-content:flex-start;gap:12px;padding:9px 12px;color:var(--body);font-size:14px;font-weight:500;min-height:41px;overflow-wrap:anywhere}
+nav a .icon{color:var(--muted);width:18px}
+nav a[aria-current]{background:var(--soft);color:var(--accent);font-weight:650}
+nav a[aria-current] .icon{color:inherit}
+nav a .arrow{margin-left:auto;width:16px}
+main{flex:1;min-width:0;max-width:1110px;margin:0 auto;padding:34px clamp(26px,4.2vw,66px) 64px}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}
+.crumb{display:flex;gap:9px;align-items:center;color:var(--muted);font-size:13px;font-weight:500}
+.crumb span{color:var(--accent);font-weight:650}
+.crumb .icon{width:14px}
+h1{font-size:clamp(34px,3.2vw,46px);letter-spacing:-.045em;line-height:1.2;margin:10px 0 8px;overflow-wrap:anywhere}
+.intro p{color:var(--body);font-size:16px;max-width:550px;line-height:1.65}
+.art{width:37%;max-width:346px;flex:none;background:radial-gradient(circle,var(--line) 1px,transparent 1.25px) center / 15px 15px}
+.art svg{width:100%;height:auto}
+.setup{border-radius:14px;background:#142035;color:#eef4fe;overflow:hidden;box-shadow:0 3px 6px #1420350d;--word:#c6a3ff;--num:#ffb885;--str:#70e2c3;--fn:#83c7ff}
+.dark .setup{background:#0b111c;border:1px solid var(--line)}
+.codeHead{display:flex;align-items:center;gap:10px;border-bottom:1px solid #ffffff1c;font-size:14px;font-weight:580;padding:9px 20px;min-height:51px}
+.codeHead>.icon{color:#63e2cf}
+.copySetup{margin-left:auto;color:#dce5f3;padding:5px 9px;font-size:12px;font-weight:500;border:1px solid #ffffff36;border-radius:7px;gap:6px}
+.copySetup:hover{background:#ffffff16;color:white}
+.copySetup .icon,.copy .icon{width:16px;height:16px}
+code,pre{font:14px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+pre{padding:17px 22px 19px;font-size:15px;counter-reset:line}
+.line{display:block;position:relative;padding-left:34px;min-height:1.65em}
+.line:before{counter-increment:line;content:counter(line);position:absolute;left:0;color:#90a0b9;font-size:13px;line-height:1.9;user-select:none}
+.word{color:var(--word)}.num{color:var(--num)}.str{color:var(--str)}.fn{color:var(--fn)}
+.sectionTitle{display:flex;align-items:center;gap:10px;margin:30px 0 15px}
+h2{font-size:22px;line-height:1.3;letter-spacing:-.65px;font-weight:700}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}
+.filters button{border:1px solid var(--line);background:var(--paper);color:var(--body);font-size:13px;font-weight:550;padding:6px 15px;border-radius:20px;min-height:34px}
+.filters button:hover{border-color:var(--focus);color:var(--accent)}
+.filters button[aria-pressed=true]{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.table{background:var(--paper);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.row{display:grid;grid-template-columns:31% minmax(0,1fr) 114px 32px;align-items:center;column-gap:14px;padding:15px 18px 15px 22px;scroll-margin-top:calc(var(--top) + 20px)}
+.row+.row{border-top:1px solid var(--line)}
+.row.head{background:color-mix(in srgb,var(--tag) 60%,var(--paper));padding-block:12px;color:var(--muted);font-size:11px;letter-spacing:1.1px;text-transform:uppercase;font-weight:680}
+.op{font-weight:610;font-size:14px}
+.op small,.cost small{display:block;color:var(--muted);font-size:12.5px;font-weight:400;margin-top:3px}
+.cost span{display:inline-block;font:600 12px/1.6 var(--mono);border-radius:6px;padding:2px 8px;color:var(--blue);background:var(--blue-bg)}
+.cost .fast{background:var(--soft);color:var(--accent)}
+.cost .slow{background:var(--amber-bg);color:var(--amber)}
+.cost small{font-size:11px}
+button.copy{color:var(--muted);width:34px;height:34px}
+.notes{color:var(--muted);font-size:13px;margin:16px 0 26px}
+.pager{display:flex;gap:12px;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
+.pager a{font-size:14px;color:var(--accent);font-weight:600;overflow-wrap:anywhere;padding:10px 4px}
+.pager .next{margin-left:auto;text-align:right}
+dialog{background:var(--paper);border-radius:16px;border:1px solid var(--line);padding:0;color:inherit;box-shadow:0 18px 80px #091b3230}
+dialog::backdrop{background:#0b173d60}
+body:has(dialog[open]){overflow:hidden}
+#finder{margin:10dvh auto auto;width:min(600px,94vw);max-height:80dvh}
+.searchBox{display:flex;align-items:center;padding:10px 12px 10px 20px;gap:12px;border-bottom:1px solid var(--line);color:var(--muted)}
+input{flex:1;min-width:0;background:none;outline:none!important;border:0;font-size:16px;color:var(--ink)}
+#results{padding:8px;max-height:calc(80dvh - 64px);overflow:auto}
+#results a{width:100%;padding:12px;text-align:left;justify-content:start;gap:12px}
+#results a:focus-visible{background:var(--soft);outline:none}
+#results small{color:var(--muted);margin-left:auto}
+#results p{padding:16px;color:var(--muted)}
+#drawer{margin:0;max-height:none;height:100dvh;border:0;border-radius:0 15px 15px 0;width:min(325px,90vw)}
+#drawer .navTitle{position:sticky;top:0;background:var(--paper);padding-top:10px;padding-bottom:10px}
+#drawer nav{padding-top:0}
+#drawer a{min-height:46px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:10px;font-size:14px;box-shadow:0 3px 12px #0001;z-index:6;text-align:center}
+#toast:empty{display:none}
+.highlight{background:var(--soft)}
+@media(max-width:1050px){
+  :root{--rail:222px}
+  main{padding-inline:24px}
+  .row{grid-template-columns:30% minmax(0,1fr) 97px 32px;column-gap:10px;padding-inline:15px}
+  nav{padding-inline:9px}.bar{padding-inline:18px;gap:14px}
+}
+@media(max-width:860px){
+  :root{--top:64px}
+  aside,.desktop{display:none!important}
+  .mobile{display:inline-flex!important}
+  .brand{min-width:0;margin-right:auto}
+  header:not(.scrolled) #mobileMenu,header.scrolled .brand{display:none!important}
+  #mobileMenu{margin-right:auto;background:var(--soft);color:var(--accent);padding:9px 10px;font-size:13px;font-weight:600}
+  #searchButton{margin:0;width:40px;padding:0;border:none;justify-content:center;background:none;color:var(--body)}
+  #searchButton .icon{width:21px;height:21px}
+  #theme:before{display:none}
+  .bar{gap:8px;padding:0 14px}
+  main{padding-top:22px}
+  .crumb button{background:var(--soft);color:var(--accent);font-weight:600;padding:8px 11px}
+}
+@media(max-width:680px){
+  .bar{gap:4px;padding:0 10px}
+  .brand{font-size:17px;gap:7px;letter-spacing:-.6px}
+  .brand svg{width:26px}
+  .lang{gap:5px;padding:0 8px;height:39px;font-size:13px}
+  #langName{min-width:0}
+  #langIcon svg{width:19px}
+  main{padding:16px 15px 38px}
+  .intro{display:block;position:relative;margin-bottom:18px}
+  .intro p{font-size:14px;line-height:1.55}
+  .art{display:none}
+  h1{font-size:32px;margin:17px 0 7px}
+  .codeHead{padding:7px 13px 7px 15px;min-height:46px;font-size:13px}
+  .copySetup{min-height:34px}
+  pre{padding:14px;font-size:13px}
+  .line{padding-left:23px}
+  .line:before{font-size:11px}
+  .sectionTitle{margin:24px 0 13px}
+  h2{font-size:20px}
+  .filters{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:14px}
+  .filters button{min-height:38px;padding:6px 3px}
+  .row.head{display:none}
+  .row{grid-template-columns:minmax(0,1fr) 60px 44px;gap:7px;align-items:start;padding:15px 12px 13px 15px}
+  .row.head+.row{border-top:0}
+  .op{grid-column:1/2;grid-row:1}
+  .cost{grid-column:2/4;grid-row:1;justify-self:end;text-align:right;white-space:nowrap}
+  .row code{grid-column:1/3;grid-row:2;align-self:center;font-size:13px}
+  button.copy{width:44px;height:40px;justify-self:end;background:var(--bg)}
+  .copy .icon{width:17px;height:17px}
+}
+@media(max-width:495px){
+  .filters{grid-template-columns:repeat(3,1fr)}
+  .filters:has(:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:400px){
+  #langIcon{display:none}
+  .brand{font-size:16px;gap:5px}
+  .lang{padding:0 6px}
+}
+@media(max-width:355px){
+  .brand svg{display:none}.bar{padding:0 6px;gap:2px}
+  .brand{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <button class="mobile" id="mobileMenu" aria-haspopup="dialog">Collections</button>
+  <div class="brand">
+    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M1 25 18 34 35 25 30 22 18 28 6 22Z" fill="#00796f"/><path d="M1 17.5 18 26.5 35 17.5 30 14.5 18 20.5 6 14.5Z" fill="#11ab9b"/><path d="M1 10 18 1 35 10 18 19Z" fill="#25c6b1"/><path d="m18 1 17 9-17 9Z" fill="#0b9589"/></svg>
+    Collection Atlas
+  </div>
+  <button id="searchButton" aria-label="Search collections and methods" aria-haspopup="dialog"><span class="desktop">Search collections and methods…</span><kbd class="desktop">/</kbd></button>
+  <label class="lang"><span id="langIcon"></span><span id="langName"></span>
+    <select id="language" aria-label="Language"><option value="java">Java</option><option value="cpp">C++</option><option value="python">Python</option></select>
+  </label>
+  <button id="theme" class="square"></button>
+</div></header>
+<div class="layout">
+  <aside></aside>
+  <main id="content"></main>
+</div>
+<dialog id="drawer" aria-label="Collections"></dialog>
+<dialog id="finder" aria-label="Search collections and methods">
+  <div class="searchBox"><input id="query" type="search" autocomplete="off" aria-label="Search collections and methods"><button class="square" aria-label="Close search"></button></div>
+  <div id="results"></div>
+</dialog>
+<div id="toast" role="status"></div>
+<noscript>Enable JavaScript to browse collections and examples.</noscript>
+<script>
+"use strict";
+// Each operation uses the initial collection independently.
+// Columns are category, operation, snippet, time, and a short usage note.
+const catalog = { java: [], cpp: [], python: [] };
+const versions = {java:"Java 17", cpp:"C++17", python:"Python 3.10+"};
+const groupNames = {seq:"Arrays & lists",sets:"Sets",maps:"Maps",queues:"Queues & stacks",extra:"Other collections"};
+const categories = {A:"Access", M:"Modify", S:"Search", I:"Iterate", U:"Utilities"};
+function add(lang,group,name,icon,description,setup,rows,aliases=""){
+  const id = name.toLowerCase().replaceAll(" ","-");
+  catalog[lang].push({group,name,id,icon,description,setup,aliases,rows:rows.trim().split("\n").map(line=>{
+    const [kind,title,code,time,note=""] = line.split("|");
+    return {kind,title,code:code.replaceAll("~","\n"),time,note};
+  })});
+}
+const nums = "10, 20, 30, 40, 50";
+const java = (group,name,icon,desc,setup,rows,aliases) =>
+  add("java",group,name,icon,desc,"import java.util.*;\n"+setup,rows,aliases);
+
+java("seq","Array","array","A fixed-size sequence of values of the same type. Read or update any element by its zero-based index.",
+  `int[] arr = {${nums}};`,`
+A|Get length|int n = arr.length;|1|Number of elements
+A|Access by index|int x = arr[2];|1|Returns 30
+M|Update an element|arr[2] = 99;|1|Replace the third value
+A|Get last element|int last = arr[arr.length - 1];|1|Requires a nonempty array
+A|Check if empty|boolean empty = arr.length == 0;|1
+M|Fill with a value|Arrays.fill(arr, 0);|n|Set every element to zero
+M|Swap elements|int t = arr[0];~arr[0] = arr[1];~arr[1] = t;|1
+M|Append via copy|arr = Arrays.copyOf(arr, arr.length + 1);~arr[arr.length - 1] = 60;|n|Allocate a longer array
+M|Delete at index 2|System.arraycopy(arr, 3, arr, 2, arr.length - 3);~arr = Arrays.copyOf(arr, arr.length - 1);|n|Shift left and shrink
+S|Check membership|boolean found = Arrays.stream(arr).anyMatch(x -> x == 30);|n|Linear search
+S|Binary search|int i = Arrays.binarySearch(arr, 30);|log n|Requires sorted input. Negative result means absent.
+I|Loop over values|for (int x : arr) System.out.println(x);|n
+I|Loop by index|for (int i = 0; i < arr.length; i++)~    System.out.println(arr[i]);|n
+U|Sort ascending|Arrays.sort(arr);|n log n|In place
+U|Reverse in place|for (int i = 0, j = arr.length - 1; i < j; i++, j--) {~    int t = arr[i]; arr[i] = arr[j]; arr[j] = t;~}|n
+U|Copy|int[] copy = arr.clone();|n
+U|Slice|int[] part = Arrays.copyOfRange(arr, 1, 4);|k|Copy k elements, end excluded
+U|Compare values|boolean same = Arrays.equals(arr, new int[]{10, 20, 30, 40, 50});|n
+U|Sum|int sum = Arrays.stream(arr).sum();|n
+U|Minimum and maximum|IntSummaryStatistics stats = Arrays.stream(arr).summaryStatistics();~int min = stats.getMin(), max = stats.getMax();|n|For nonempty input
+U|Convert to list|List<Integer> list = Arrays.stream(arr).boxed().toList();|n|Unmodifiable result
+U|Print all values|System.out.println(Arrays.toString(arr));|n
+U|Create empty slots|int[] zeros = new int[arr.length];|n|New array filled with zeros`,"Arrays fixed size");
+const jCommon = v => `
+A|Get size|int n = ${v}.size();|1
+A|Check if empty|boolean empty = ${v}.isEmpty();|1
+M|Clear all|${v}.clear();|n`;
+const jEnds = v => `
+M|Add at front|${v}.addFirst(5);|1*
+M|Add at back|${v}.addLast(60);|1*
+A|Peek at front|Integer first = ${v}.peekFirst();|1|Returns null if empty
+A|Peek at back|Integer last = ${v}.peekLast();|1|Returns null if empty
+A|Read both ends|int a = ${v}.getFirst(), b = ${v}.getLast();|1|Throws if empty
+M|Poll front|Integer x = ${v}.pollFirst();|1|Returns null if empty
+M|Poll back|Integer x = ${v}.pollLast();|1|Returns null if empty
+M|Remove front|${v}.removeFirst();|1|Throws if empty
+M|Remove back|${v}.removeLast();|1|Throws if empty
+I|Traverse backwards|${v}.descendingIterator().forEachRemaining(System.out::println);|n`;
+for(const type of ["ArrayList","LinkedList","Vector"]){
+  const linked = type==="LinkedList", access = linked?"n":"1";
+  java("seq",type,linked?"linked":"list",linked?"A doubly linked list with fast insertion and removal at either end. Indexing walks through the nodes.":type==="Vector"?"A resizable array with synchronized individual methods. Use ArrayList when synchronization is unnecessary.":"A resizable array with fast indexed access. Middle insertions and removals shift later elements.",
+    `${type}<Integer> list = new ${type}<>(List.of(${nums}));`,`
+A|Read by index|int x = list.get(2);|${access}|Returns 30
+M|Append|list.add(60);|${linked?"1":"1*"}
+M|Insert at index|list.add(1, 15);|n|Shifts the old entry to index 2
+M|Update|list.set(2, 35);|${access}
+M|Remove by index|int old = list.remove(1);|n|Removes 20
+M|Remove by value|list.remove(Integer.valueOf(20));|n|Avoids the index overload
+M|Append many|list.addAll(List.of(60, 70));|n+k|k new elements
+M|Remove matching|list.removeIf(x -> x > 30);|n
+S|Check membership|boolean has = list.contains(30);|n
+S|Find first index|int i = list.indexOf(30);|n|Returns -1 if absent
+S|Find last index|int i = list.lastIndexOf(30);|n
+S|Binary search|int i = Collections.binarySearch(list, 30);|${linked?"n":"log n"}|Requires sorted input
+A|Slice view|List<Integer> part = list.subList(1, 4);|1|End excluded. Backed by list.
+I|Traverse|for (int x : list) System.out.println(x);|n
+U|Sort ascending|Collections.sort(list);|n log n
+U|Sort descending|list.sort(Comparator.reverseOrder());|n log n
+U|Reverse|Collections.reverse(list);|n
+U|Swap|Collections.swap(list, 0, 2);|${access}
+U|Smallest and largest|int lo = Collections.min(list), hi = Collections.max(list);|n
+U|Convert to array|Integer[] a = list.toArray(Integer[]::new);|n
+U|Copy|var copy = new ArrayList<>(list);|n${jCommon("list")}${linked?jEnds("list").replaceAll("1*","1"):`
+M|Reserve storage|list.ensureCapacity(100);|n
+U|Trim spare storage|list.trimToSize();|n`}`,"List dynamic array");
+}
+for(const type of ["HashSet","LinkedHashSet","TreeSet"]){
+  const tree=type==="TreeSet", t=tree?"log n":"1?", walk=type==="HashSet"?"n+b":"n";
+  java("sets",type,tree?"tree":"set",tree?"Unique values in sorted order. Find neighbors and ranges with a balanced search tree.":type==="HashSet"?"Stores unique values for fast membership checks. Iteration order is unspecified.":"A hash set that remembers the insertion order of distinct values.",
+    `${type}<Integer> set = new ${type}<>(List.of(10, 20, 30));`,`
+M|Insert|boolean added = set.add(40);|${t}|False for a duplicate
+S|Check membership|boolean has = set.contains(20);|${t}
+M|Remove|boolean removed = set.remove(10);|${t}
+I|Traverse|for (int x : set) System.out.println(x);|${walk}
+M|Union|set.addAll(List.of(30, 40));|${tree?"k log(n+k)":"k?"}|Add k values
+M|Intersection|set.retainAll(Set.of(20, 30));|${walk}|Keep only shared values
+M|Difference|set.removeAll(Set.of(10, 20));|${tree?"log n":"1?"}|Remove these two values
+S|Check subset|boolean ok = set.containsAll(List.of(10, 20));|${tree?"k log n":"k?"}|Test k values
+U|Convert to list|var list = new ArrayList<>(set);|${walk}${jCommon("set").replace("clear();|n","clear();|"+(tree?"1":"b"))}${tree?`
+A|Smallest and largest|int lo = set.first(), hi = set.last();|log n|Throws if empty
+S|Floor and ceiling|Integer a = set.floor(25), b = set.ceiling(25);|log n|Nearest values ≤ and ≥ 25
+S|Strict neighbors|Integer a = set.lower(20), b = set.higher(20);|log n|Strictly smaller and larger
+A|Range view|var range = set.subSet(10, true, 30, false);|1|Includes 10, excludes 30
+M|Remove minimum|Integer min = set.pollFirst();|log n
+M|Remove maximum|Integer max = set.pollLast();|log n
+I|Descending order|for (int x : set.descendingSet()) System.out.println(x);|n`:""}`);
+}
+for(const type of ["HashMap","LinkedHashMap","TreeMap","Hashtable"]){
+  const tree=type==="TreeMap", t=tree?"log n":"1?", walk=type==="HashMap"||type==="Hashtable"?"n+b":"n";
+  java("maps",type,tree?"tree":"map",tree?"Keeps entries sorted by key. Useful for range queries and nearest-key lookups.":type==="LinkedHashMap"?"Key-value pairs in insertion order by default. Updating a key preserves its position.":type==="Hashtable"?"A legacy synchronized map. Neither keys nor values can be null.":"Stores key-value pairs for fast lookup by key. Each key maps to one value, with no guaranteed iteration order.",
+    `${type}<String, Integer> map = new ${type}<>();\nmap.put("a", 10);\nmap.put("b", 20);`,`
+M|Insert or update|map.put("a", 30);|${t}|Returns the previous value
+A|Read a value|Integer x = map.get("a");|${t}|Null for a missing key
+A|Use a fallback|int x = map.getOrDefault("z", 0);|${t}|Leaves the map unchanged
+S|Check key|boolean has = map.containsKey("a");|${t}
+S|Check value|boolean has = map.containsValue(10);|${walk}
+M|Insert if missing|map.putIfAbsent("c", 30);|${t}
+M|Replace existing|map.replace("a", 40);|${t}
+M|Replace if equal|map.replace("a", 10, 40);|${t}
+M|Increment frequency|map.merge("a", 1, Integer::sum);|${t}|Starts at 1 if absent
+M|Compute a default|map.computeIfAbsent("c", k -> k.length());|${t}|Stores the result
+M|Update if present|map.computeIfPresent("a", (k, v) -> v + 1);|${t}
+M|Remove by key|Integer old = map.remove("a");|${t}
+M|Remove if equal|map.remove("a", 10);|${t}
+M|Merge entries|map.putAll(Map.of("c", 30, "d", 40));|${tree?"k log(n+k)":"k?"}|k incoming pairs
+A|Keys view|Set<String> keys = map.keySet();|1
+A|Values view|Collection<Integer> values = map.values();|1
+I|Traverse entries|for (var e : map.entrySet()) {~    System.out.println(e.getKey() + "=" + e.getValue());~}|${walk}
+I|Visit each pair|map.forEach((k, v) -> System.out.println(k + v));|${walk}${jCommon("map").replace("clear();|n","clear();|"+(tree?"1":"b"))}${tree?`
+A|First and last key|String a = map.firstKey(), b = map.lastKey();|log n
+S|Floor and ceiling|String a = map.floorKey("ab"), b = map.ceilingKey("ab");|log n
+S|Strict neighbors|String a = map.lowerKey("b"), b = map.higherKey("a");|log n
+A|Range view|var part = map.subMap("a", true, "c", false);|1|End key excluded
+M|Remove first entry|var e = map.pollFirstEntry();|log n
+M|Remove last entry|var e = map.pollLastEntry();|log n`:""}`,"dictionary");
+}
+const jQueue = (v,heap=false)=>`
+M|Enqueue|${v}.offer(40);|${heap?"log n*":"1*"}|Returns success
+A|Peek|Integer x = ${v}.peek();|1|Null if empty
+M|Dequeue|Integer x = ${v}.poll();|${heap?"log n":"1"}|Null if empty
+M|Add|${v}.add(50);|${heap?"log n*":"1*"}|Throws if capacity is exhausted
+A|Inspect head|int x = ${v}.element();|1|Throws if empty
+M|Remove head|int x = ${v}.remove();|${heap?"log n":"1"}|Throws if empty
+S|Check membership|boolean has = ${v}.contains(30);|n
+M|Remove value|${v}.remove(Integer.valueOf(20));|n
+I|Drain in order|while (!${v}.isEmpty()) System.out.println(${v}.poll());|${heap?"n log n":"n"}|Empties the queue${jCommon(v)}`;
+java("queues","Queue","queue","First in, first out (FIFO). This Queue uses ArrayDeque, which disallows null elements.",
+  "Queue<Integer> q = new ArrayDeque<>(List.of(10, 20, 30));",jQueue("q"),"fifo");
+java("queues","ArrayDeque","deque","A double-ended queue. Use the front as a stack or operate on both ends as a queue.",
+  "Deque<Integer> dq = new ArrayDeque<>(List.of(10, 20, 30));",jEnds("dq")+`
+M|Offer at front|dq.offerFirst(5);|1*
+M|Offer at back|dq.offerLast(40);|1*
+M|Stack push|dq.push(5);|1*|Adds at the front
+M|Stack pop|int x = dq.pop();|1|Removes the front
+M|Remove last match|dq.removeLastOccurrence(20);|n`+jQueue("dq"),"Deque stack");
+java("queues","Stack","stack","Last in, first out (LIFO). Stack is a legacy class. For new code, ArrayDeque also supports push, pop and peek.",
+  "Stack<Integer> stack = new Stack<>();\nstack.addAll(List.of(10, 20, 30));",`
+M|Push|stack.push(40);|1*
+A|Peek at top|int x = stack.peek();|1|Throws if empty
+M|Pop|int x = stack.pop();|1|Throws if empty
+S|Find depth|int depth = stack.search(20);|n|One-based from top, -1 if absent
+A|Test emptiness|boolean empty = stack.empty();|1
+I|Drain top first|while (!stack.empty()) System.out.println(stack.pop());|n${jCommon("stack")}`,"lifo");
+java("queues","PriorityQueue","heap","A min-heap by default. The head is the smallest value. Iterating directly does not guarantee sorted order.",
+  "PriorityQueue<Integer> pq = new PriorityQueue<>(List.of(30, 10, 20));",jQueue("pq",true)+`
+U|Build a max-heap|PriorityQueue<Integer> max = new PriorityQueue<>(Comparator.reverseOrder());~max.addAll(pq);|n log n
+U|Heapify a list|var heap = new PriorityQueue<>(List.of(30, 10, 20));|n`,"heap");
+java("extra","BitSet","array","A growable sequence of bits for compact flags. Indices start at zero.",
+  "BitSet bits = new BitSet();\nbits.set(2);\nbits.set(5);",`
+A|Read a bit|boolean on = bits.get(2);|1
+M|Set a bit|bits.set(4);|1|Within existing capacity
+M|Clear a bit|bits.clear(2);|w
+M|Toggle|bits.flip(5);|w
+M|Set a range|bits.set(1, 4);|w|End excluded
+A|Count set bits|int count = bits.cardinality();|w
+A|Logical length|int n = bits.length();|1|Highest set index plus one
+S|Find next set bit|int i = bits.nextSetBit(3);|w|Returns -1 if absent
+M|Union|bits.or(BitSet.valueOf(new long[]{3}));|w
+M|Intersection|bits.and(BitSet.valueOf(new long[]{7}));|w
+M|Exclusive or|bits.xor(BitSet.valueOf(new long[]{7}));|w
+M|Clear all|bits.clear();|w
+I|Visit set indices|bits.stream().forEach(System.out::println);|w+k|k set bits`);
+
+// C++ standard containers. Headers go above main, examples inside it.
+function cpp(group,name,icon,desc,headers,init,rows,aliases){
+  const includes = [...new Set(headers.split(" "))].map(h=>"#include <"+h+">").join("\n");
+  add("cpp",group,name,icon,desc,includes+"\n"+init,rows,aliases);
+}
+const cSize = `
+A|Get size|auto n = a.size();|1
+A|Check if empty|bool empty = a.empty();|1`;
+const cLoop = `
+I|Range loop|for (int x : a) std::cout << x << ' ';|n
+I|Iterator loop|for (auto it = a.begin(); it != a.end(); ++it)~    std::cout << *it << ' ';|n`;
+const cEnds = `
+A|First element|int x = a.front();|1|Requires a nonempty container
+A|Last element|int x = a.back();|1|Requires a nonempty container`;
+const cRandom = `
+A|Access by index|int x = a[2];|1|No bounds check
+A|Checked access|int x = a.at(2);|1|Throws if out of range
+M|Update|a[2] = 99;|1${cEnds}${cSize}${cLoop}
+S|Find a value|auto it = std::find(a.begin(), a.end(), 30);|n|Returns end() if absent
+S|Count occurrences|auto count = std::count(a.begin(), a.end(), 30);|n
+S|Binary search|bool has = std::binary_search(a.begin(), a.end(), 30);|log n|Requires sorted input
+S|Lower bound|auto it = std::lower_bound(a.begin(), a.end(), 25);|log n|First element ≥ 25 in sorted input
+S|Upper bound|auto it = std::upper_bound(a.begin(), a.end(), 30);|log n|First element > 30 in sorted input
+U|Sort ascending|std::sort(a.begin(), a.end());|n log n
+U|Sort descending|std::sort(a.rbegin(), a.rend());|n log n
+U|Reverse|std::reverse(a.begin(), a.end());|n
+U|Smallest and largest|auto [lo, hi] = std::minmax_element(a.begin(), a.end());|n|Returns iterators
+U|Sum|auto sum = std::accumulate(a.begin(), a.end(), 0LL);|n
+U|Swap elements|std::swap(a[0], a[2]);|1
+U|Copy|auto copy = a;|n`;
+cpp("seq","array","array","A fixed-size std::array with contiguous storage, iterators and checked access through at().",
+  "array algorithm numeric iostream",`std::array<int, 5> a{${nums}};`,cRandom+`
+M|Fill|a.fill(0);|n
+A|Raw pointer|int* ptr = a.data();|1`);
+cpp("seq","Raw array","array","A built-in C-style array with fixed length. Pass the size separately when it decays to a pointer.",
+  "iterator algorithm iostream",`int a[] = {${nums}};`,`
+A|Length|auto n = std::size(a);|1|Requires the array itself
+A|Read by index|int x = a[2];|1
+M|Update|a[2] = 99;|1
+M|Fill|std::fill(std::begin(a), std::end(a), 0);|n
+S|Find|auto p = std::find(std::begin(a), std::end(a), 30);|n|Compare with std::end(a)
+I|Range loop|for (int x : a) std::cout << x << ' ';|n
+U|Sort|std::sort(std::begin(a), std::end(a));|n log n
+U|Reverse|std::reverse(std::begin(a), std::end(a));|n
+U|Copy|int copy[std::size(a)];~std::copy(std::begin(a), std::end(a), copy);|n`);
+const cFront = `
+M|Push front|a.push_front(5);|1
+M|Pop front|a.pop_front();|1|Requires a nonempty container
+M|Construct at front|a.emplace_front(5);|1`;
+for(const type of ["vector","deque"]){
+  const vector = type==="vector";
+  cpp("seq",type,vector?"list":"deque",vector?"A dynamic, contiguous array. Appending is fast, but reallocation can invalidate pointers and iterators.":"A double-ended queue with indexed access and efficient pushes and pops at both ends.",
+    type+" algorithm numeric iostream",`std::${type}<int> a{${nums}};`,`
+M|Append|a.push_back(60);|${vector?"1*":"1"}
+M|Remove last|a.pop_back();|1|Read back() first to keep the value
+M|Construct at end|a.emplace_back(60);|${vector?"1*":"1"}
+M|Insert at index|a.insert(a.begin() + 1, 15);|n
+M|Erase by index|a.erase(a.begin() + 1);|n
+M|Erase a range|a.erase(a.begin(), a.begin() + 2);|n|End excluded
+M|Remove all matches|a.erase(std::remove(a.begin(), a.end(), 20), a.end());|n
+M|Remove duplicates|std::sort(a.begin(), a.end());~a.erase(std::unique(a.begin(), a.end()), a.end());|n log n
+M|Resize|a.resize(8, 0);|n+k|New elements use zero
+M|Replace contents|a.assign(3, 7);|n+k|Three copies of 7
+M|Clear|a.clear();|n${vector?`
+A|Capacity|auto cap = a.capacity();|1
+M|Reserve space|a.reserve(100);|n|Size is unchanged
+M|Request less storage|a.shrink_to_fit();|n|Nonbinding request
+A|Raw pointer|int* p = a.data();|1`:cFront}${cRandom}`,vector?"dynamic array list":"queue");
+}
+for(const type of ["list","forward_list"]){
+  const single = type==="forward_list";
+  cpp("seq",type,"linked",single?"A singly linked list. Insert and erase after an iterator. There is no size() member.":"A doubly linked list with constant-time insertion and removal at a known iterator.",
+    type+" iterator algorithm iostream",`std::${type}<int> a{${nums}};`,cFront+(single?`
+A|Read first|int x = a.front();|1
+A|Get size|auto n = std::distance(a.begin(), a.end());|n
+A|Check if empty|bool empty = a.empty();|1
+M|Insert after|a.insert_after(a.begin(), 15);|1
+M|Erase after|a.erase_after(a.begin());|1|Requires a following node`:cSize+cEnds+`
+M|Append|a.push_back(60);|1
+M|Remove last|a.pop_back();|1
+M|Insert before iterator|a.insert(a.begin(), 5);|1
+M|Erase at iterator|a.erase(a.begin());|1
+M|Move all nodes|std::list<int> b{60, 70};~a.splice(a.end(), b);|1|Empties b`)+`
+A|Read by position|int x = *std::next(a.begin(), 2);|n
+S|Search|auto it = std::find(a.begin(), a.end(), 20);|n
+M|Remove all matches|a.remove(20);|n
+M|Remove if|a.remove_if([](int x){ return x > 30; });|n
+M|Clear|a.clear();|n
+U|Sort|a.sort();|n log n
+U|Remove adjacent duplicates|a.unique();|n
+U|Reverse|a.reverse();|n
+U|Merge sorted lists|std::${type}<int> b{5, 25};~a.merge(b);|n+k|Both lists must be sorted${cLoop}`,"linked list");
+}
+for(const map of [false,true]){
+  for(const type of (map?["map","unordered_map","multimap","unordered_multimap"]:["set","unordered_set","multiset","unordered_multiset"])){
+    const hash=type.startsWith("unordered"), multi=type.includes("multi");
+    const header = type.replace("multi","");
+    const t=hash?"1?":"log n", all=multi?(hash?"1+k?":"log n+k"):t;
+    const key=map?'"a"':"20", arg=map?'{"c", 30}':"40", args=map?'"c", 30':"40";
+    const init=map?'<std::string, int> a{{"a", 10}, {"b", 20}};':"<int> a{10, 20, 30};";
+    cpp(map?"maps":"sets",type,hash?(map?"map":"set"):"tree",
+      (hash?"Hash-based ":"Sorted ")+(map?"key-value pairs":"values")+(multi?" with duplicates allowed.":" with unique "+(map?"keys.":"elements."))+(hash?" Iteration order is unspecified.":" Supports lower and upper bounds."),
+      header+" iostream"+(map?" string":""),"std::"+type+init,`
+M|Insert|a.insert(${arg});|${t}|${multi?"Allows repeated keys":"Leaves an existing entry unchanged"}
+M|Construct in place|a.emplace(${args});|${t}${map&&!multi?`
+M|Insert or update|a["a"] = 30;|${t}
+M|Assign or insert|a.insert_or_assign("a", 30);|${t}
+M|Insert if missing|a.try_emplace("c", 30);|${t}
+A|Read checked|int x = a.at("a");|${t}|Throws if key is absent
+A|Read or insert zero|int x = a["z"];|${t}|Creates the missing key`:""}
+S|Find ${map?"key":"value"}|auto it = a.find(${key});|${t}|Returns end() if absent
+S|Check membership|bool has = a.find(${key}) != a.end();|${t}
+S|Count matches|auto count = a.count(${key});|${all}
+A|Matching range|auto [first, last] = a.equal_range(${key});|${hash?all:"log n"}|End iterator excluded
+M|Erase by key|auto removed = a.erase(${key});|${all}|Removes all matches
+M|Erase one match|auto it = a.find(${key});~if (it != a.end()) a.erase(it);|${t}
+M|Clear|a.clear();|n${cSize}${map?`
+I|Traverse pairs|for (const auto& [key, value] : a)~    std::cout << key << ' ' << value;|n`:cLoop}${hash?`
+M|Reserve for entries|a.reserve(100);|n?|May rehash
+A|Load factor|float f = a.load_factor();|1
+A|Bucket count|auto n = a.bucket_count();|1`:`
+A|Smallest ${map?"key":"value"}|auto lo = ${map?"a.begin()->first":"*a.begin()"};|1|Requires a nonempty container
+A|Largest ${map?"key":"value"}|auto hi = ${map?"a.rbegin()->first":"*a.rbegin()"};|1|Requires a nonempty container
+S|Lower bound|auto it = a.lower_bound(${key});|log n|First key ≥ target
+S|Upper bound|auto it = a.upper_bound(${key});|log n|First key > target`}
+U|Copy|auto copy = a;|n`,hash?"hash"+(map?"map dictionary":"set"):"tree");
+  }
+}
+for(const type of ["queue","stack","priority_queue"]){
+  const heap=type==="priority_queue",stack=type==="stack",front=heap||stack?"top":"front";
+  const push=heap?"log n*":"1",pop=heap?"log n":"1";
+  cpp("queues",type,heap?"heap":type,heap?"A max-heap by default. The largest element is at the top.":stack?"Last in, first out (LIFO). Read the top before popping to retain its value.":"First in, first out (FIFO). Insert at the back and remove from the front.",
+    (stack?"stack":"queue")+" iostream"+(heap?" vector functional":""),`std::${type}<int> a;\na.push(10);\na.push(20);\na.push(30);`,`
+M|Push|a.push(40);|${push}
+A|Peek at ${front}|int x = a.${front}();|1|Requires a nonempty container
+M|Pop|a.pop();|${pop}|Removes without returning
+M|Construct in place|a.emplace(50);|${push}${cSize}
+I|Drain|while (!a.empty()) {~    std::cout << a.${front}();~    a.pop();~}|${heap?"n log n":"n"}|Empties the container
+U|Copy|auto copy = a;|n${heap?`
+U|Create a min-heap|std::priority_queue<int, std::vector<int>, std::greater<int>> pq;~pq.push(20);~pq.push(10);|1|Two sample insertions`:stack?"":`
+A|Read last|int last = a.back();|1|Requires a nonempty queue`}`,heap?"heap priority queue":stack?"lifo":"fifo");
+}
+cpp("extra","bitset","array","A fixed-size sequence of bits. Bit zero is the rightmost bit in the string representation.",
+  "bitset string","std::bitset<8> bits(36);",`
+A|Read a bit|bool on = bits.test(2);|1
+A|Number of slots|auto n = bits.size();|1
+M|Set|bits.set(4);|1
+M|Reset|bits.reset(2);|1
+M|Toggle|bits.flip(5);|1
+M|Clear all|bits.reset();|w
+S|Check flags|bool all = bits.all(), any = bits.any(), none = bits.none();|w
+A|Count set bits|auto n = bits.count();|w
+U|Convert to string|auto s = bits.to_string();|n
+U|Convert to integer|auto x = bits.to_ulong();|w|Throws on overflow
+U|Shift left|auto shifted = bits << 1;|w`);
+
+// Python built-ins and standard library.
+const py = (...args)=>add("python",...args);
+const pSize = `
+A|Get length|n = len(a)|1
+A|Check if empty|empty = not a|1`;
+const pLoop = `
+I|Loop over values|for x in a:~    print(x)|n
+I|Loop with index|for i, x in enumerate(a):~    print(i, x)|n`;
+const pSeq = `
+A|Access by index|x = a[2]|1|Returns 30
+A|Last element|last = a[-1]|1|Requires nonempty input
+A|Slice|part = a[1:4]|k|Copy k elements, end excluded
+A|Every second element|evens = a[::2]|n${pSize}
+S|Check membership|found = 30 in a|n
+S|Find first index|i = a.index(30)|n|Raises ValueError if absent
+S|Count occurrences|count = a.count(20)|n
+S|Lower bound|from bisect import bisect_left~i = bisect_left(a, 25)|log n|Insertion point in sorted input
+S|Upper bound|from bisect import bisect_right~i = bisect_right(a, 30)|log n|After equal items in sorted input${pLoop}
+U|Sorted list|ordered = sorted(a)|n log n
+U|Reversed copy|backwards = a[::-1]|n
+U|Sum|total = sum(a)|n
+U|Minimum and maximum|lo, hi = min(a), max(a)|n`;
+const pMutable = `
+M|Append|a.append(60)|1*
+M|Extend|a.extend([60, 70])|k*|Append k elements
+M|Insert at index|a.insert(1, 15)|n
+M|Update|a[2] = 99|1
+M|Remove by value|a.remove(20)|n|First match. Raises ValueError if absent.
+M|Pop by index|old = a.pop(1)|n
+M|Pop last|last = a.pop()|1*|Raises IndexError if empty
+M|Delete a slice|del a[1:3]|n
+M|Reverse in place|a.reverse()|n
+M|Insert in sorted order|from bisect import insort~insort(a, 25)|n|Requires sorted input`;
+py("seq","list","list","A dynamic array that keeps insertion order and allows duplicates. Use negative indices to count from the end.",
+  `a = [${nums}]`,pSeq+pMutable+`
+M|Sort in place|a.sort()|n log n|Returns None
+M|Sort descending|a.sort(reverse=True)|n log n
+M|Replace a slice|a[1:3] = [5, 7]|n
+M|Clear|a.clear()|n
+U|Shallow copy|copy = a.copy()|n
+U|Filter and transform|doubled = [2*x for x in a if x > 20]|n
+U|Remove duplicates|unique = list(dict.fromkeys(a))|n?|Keeps first occurrence order
+U|Combine lists|both = a + [60, 70]|n+k
+U|Convert to tuple|t = tuple(a)|n`,"array dynamic vector");
+py("seq","tuple","array","An immutable sequence. A tuple can serve as a dictionary key if all its elements are hashable.",
+  `a = (${nums})`,pSeq+`
+A|Unpack|first, *middle, last = a|n
+U|Create singleton|one = (10,)|1|The comma creates a tuple
+U|Concatenate|more = a + (60, 70)|n+k|Creates a new tuple
+U|Convert to list|items = list(a)|n`);
+py("seq","array","array","A compact, mutable sequence of one numeric type. The type code 'i' stores signed C integers.",
+  `from array import array\na = array('i', [${nums}])`,pSeq+pMutable+`
+M|Append a list|a.fromlist([60, 70])|k*
+M|Clear|del a[:]|n
+A|Item size in bytes|width = a.itemsize|1
+U|To list|items = a.tolist()|n
+U|To bytes|data = a.tobytes()|n`);
+py("seq","range","array","An immutable arithmetic sequence. Values are computed as needed, with an exclusive stop.",
+  "a = range(10, 60, 10)",`
+A|Read an element|x = a[2]|1
+A|Slice to a new range|part = a[1:4]|1
+A|Start, stop and step|spec = a.start, a.stop, a.step|1${pSize}
+S|Contains an integer|has = 30 in a|1
+S|Index of an integer|i = a.index(30)|1|Raises ValueError if missing
+S|Count an integer|count = a.count(20)|1${pLoop}
+I|Reverse iteration|for x in reversed(a):~    print(x)|n
+U|Make a list|items = list(a)|n`);
+for(const type of ["set","frozenset"]){
+  const mutable=type==="set";
+  py("sets",type,"set",mutable?"An unordered collection of distinct, hashable objects. Use set() to create an empty set.":"An immutable, hashable set. Use it as a dictionary key or a member of another set.",
+    mutable?"a = {10, 20, 30}":"a = frozenset([10, 20, 30])",`
+S|Check membership|has = 20 in a|1?${pSize}${mutable?`
+M|Add|a.add(40)|1?
+M|Add many|a.update([30, 40])|k?
+M|Remove if present|a.discard(20)|1?|Safe if absent
+M|Remove strictly|a.remove(20)|1?|Raises KeyError if absent
+M|Pop any value|x = a.pop()|1?|Arbitrary element
+M|Keep common values|a.intersection_update({10, 30})|n+k?
+M|Subtract in place|a.difference_update({10, 20})|k?
+M|Toggle membership|a.symmetric_difference_update({20, 40})|k?
+M|Clear|a.clear()|n`:""}
+U|Union|combined = a.union({30, 40})|n+k?|Also a ∪ b using the pipe operator
+U|Intersection|common = a.intersection({20, 40})|min(n,k)?|Also a & b
+U|Difference|only = a.difference({30, 40})|n?|Also a - b
+U|Symmetric difference|either = a.symmetric_difference({30, 40})|n+k?|Also a ^ b
+S|Subset|ok = a.issubset({10, 20, 30, 40})|n?|Also a <= b
+S|Superset|ok = a.issuperset({10, 20})|k?|Also a >= b
+S|Disjoint|ok = a.isdisjoint({40, 50})|min(n,k)?
+U|Copy|copy = a.copy()|${mutable?"n":"1"}
+I|Traverse|for x in a:~    print(x)|n|Order unspecified`,"hashset");
+}
+const pDict = `
+A|Read by key|x = a["a"]|1?
+A|Get with fallback|x = a.get("z", 0)|1?|Does not insert
+S|Check key|found = "a" in a|1?
+S|Check value|found = 10 in a.values()|n
+M|Insert or update|a["c"] = 30|1?
+M|Set default|x = a.setdefault("c", 30)|1?|Insert only if absent
+M|Increment|a["c"] = a.get("c", 0) + 1|1?
+M|Update many|a.update({"b": 25, "c": 30})|k?|k incoming pairs
+M|Pop with fallback|old = a.pop("z", None)|1?
+M|Remove last pair|pair = a.popitem()|1*|Raises KeyError if empty
+M|Delete by key|del a["a"]|1?|Raises KeyError if absent
+A|Keys view|keys = a.keys()|1
+A|Values view|values = a.values()|1
+A|Entries view|pairs = a.items()|1
+I|Traverse pairs|for key, value in a.items():~    print(key, value)|n
+I|Loop over keys|for key in a:~    print(key)|n
+U|Sort by value|pairs = sorted(a.items(), key=lambda p: p[1])|n log n
+U|Shallow copy|copy = a.copy()|n
+M|Clear|a.clear()|n${pSize}`;
+py("maps","dict","map","A hash map that keeps keys in insertion order. Keys must be hashable. Accessing a missing key with brackets raises KeyError.",
+  'a = {"a": 10, "b": 20}',pDict+`
+U|Merge into a new dict|merged = {**a, "b": 25, "c": 30}|n+k?|Later values win
+U|Build from keys|zeros = dict.fromkeys(a, 0)|n?
+U|Map comprehension|doubled = {k: 2*v for k, v in a.items()}|n?`,"hashmap map dictionary");
+py("maps","defaultdict","map","A dictionary with a factory for missing keys. Bracket access creates and stores a default. The get method skips the factory.",
+  'from collections import defaultdict\na = defaultdict(int, {"a": 10, "b": 20})',`
+A|Read a missing key|x = a["new"]|1?|Inserts zero
+M|Count occurrences|a["c"] += 1|1?
+U|Group into lists|groups = defaultdict(list)~for k, v in a.items():~    groups[k].append(v)|n?${pDict}`,"map dictionary grouping");
+py("maps","OrderedDict","map","A dictionary designed for frequent reordering. Move entries to either end or remove the oldest one.",
+  'from collections import OrderedDict\na = OrderedDict(a=10, b=20)',`
+M|Move to end|a.move_to_end("a")|1?
+M|Move to front|a.move_to_end("b", last=False)|1?
+M|Remove first pair|pair = a.popitem(last=False)|1?${pDict}`,"map dictionary");
+py("maps","Counter","map","A dictionary of counts. Missing keys read as zero, and counts can be negative.",
+  'from collections import Counter\na = Counter("banana")',`
+A|Read frequency|n = a["a"]|1?|Returns 3
+A|Read missing count|n = a["x"]|1?|Returns 0
+A|Most frequent|top = a.most_common(2)|n|Top two pairs
+A|All frequencies|pairs = a.most_common()|n log n
+A|Total count|total = a.total()|n
+M|Increment|a["a"] += 1|1?
+M|Add counts|a.update("apple")|k?|Adds counts to existing values
+M|Subtract|a.subtract("apple")|k?|Can leave negative values
+M|Delete key|del a["a"]|1?
+S|Check key|found = "a" in a|1?|A zero count can still be present
+U|Drop nonpositive counts|positive = +a|n?
+U|Common counts|common = a & Counter("band")|n+k?
+I|Expand positive counts|items = list(a.elements())|n+k|k output items
+I|Traverse counts|for x, count in a.items():~    print(x, count)|n${pSize}`,"map frequency multiset");
+py("maps","ChainMap","map","Look through several dictionaries in order. Writes and deletions affect the first dictionary.",
+  'from collections import ChainMap\na = ChainMap({"a": 10}, {"b": 20})',`
+A|Look up key|x = a["b"]|m|First match wins
+A|Access layers|layers = a.maps|1
+S|Check membership|has = "b" in a|m
+M|Write to first layer|a["b"] = 30|1?
+M|Delete local key|del a["a"]|1?
+U|Add child scope|child = a.new_child({"c": 30})|m
+U|Drop first scope|parent = a.parents|m
+I|Traverse keys|for key in a:~    print(key)|n?|n total entries`,"dictionary");
+py("queues","deque","deque","A double-ended queue. Append on the right and pop on the left for a first-in, first-out queue.",
+  'from collections import deque\na = deque([10, 20, 30])',`
+M|Enqueue|a.append(40)|1|Add on the right
+M|Dequeue|x = a.popleft()|1|Raises IndexError if empty
+M|Push left|a.appendleft(5)|1
+M|Pop right|x = a.pop()|1
+A|Peek at ends|first, last = a[0], a[-1]|1
+A|Read by index|x = a[1]|n|Slower in the middle
+M|Extend right|a.extend([40, 50])|k
+M|Extend left|a.extendleft([5, 1])|k|Reverses incoming order
+M|Insert|a.insert(1, 15)|n
+M|Remove first match|a.remove(20)|n
+M|Rotate right|a.rotate(1)|1|Use -1 to rotate left
+M|Reverse|a.reverse()|n
+M|Clear|a.clear()|n
+S|Find index|i = a.index(20)|n
+S|Count|n = a.count(20)|n
+U|Bounded queue|window = deque(a, maxlen=3)|n|Drops from opposite end on append
+U|Copy|copy = a.copy()|n${pSize}${pLoop}`,"Queue FIFO");
+py("queues","Stack","stack","Use a list as a last-in, first-out (LIFO) stack. Push and pop at the right end.",
+  "a = [10, 20, 30]",`
+M|Push|a.append(40)|1*
+A|Peek|top = a[-1]|1|Raises IndexError if empty
+M|Pop|top = a.pop()|1*|Raises IndexError if empty
+S|Contains|has = 20 in a|n
+I|Traverse top first|for x in reversed(a):~    print(x)|n
+M|Clear|a.clear()|n${pSize}`,"LIFO");
+py("queues","heapq","heap","A min-heap stored in a list. Only the root is guaranteed to hold the smallest element.",
+  "import heapq\na = [30, 10, 20]\nheapq.heapify(a)",`
+U|Build a heap|heapq.heapify(a)|n|In place
+M|Push|heapq.heappush(a, 15)|log n*
+A|Peek minimum|x = a[0]|1
+M|Pop minimum|x = heapq.heappop(a)|log n*|Raises IndexError if empty
+M|Push then pop|x = heapq.heappushpop(a, 5)|log n|Returns the smaller value
+M|Replace minimum|x = heapq.heapreplace(a, 5)|log n|Pops first, then pushes
+S|Two smallest|small = heapq.nsmallest(2, a)|n
+S|Two largest|large = heapq.nlargest(2, a)|n
+U|Simulate a max-heap|h = [-x for x in a]~heapq.heapify(h)~largest = -heapq.heappop(h)|n|Negate numeric priorities
+I|Drain in order|while a:~    print(heapq.heappop(a))|n log n${pSize}`,"priority queue");
+for(const type of ["Queue","LifoQueue","PriorityQueue"]){
+  const heap=type==="PriorityQueue";
+  py("queues",type,heap?"heap":type==="Queue"?"queue":"stack",
+    "A thread-safe "+(heap?"priority queue. The smallest item leaves first.":type==="Queue"?"FIFO queue for producer and consumer threads.":"stack. The most recently added item leaves first.")+" Operations may block.",
+    `from queue import ${type}\na = ${type}()\na.put(10)\na.put(20)`,`
+M|Enqueue|a.put(30)|${heap?"log n*":"1*"}
+M|Dequeue|x = a.get()|${heap?"log n*":"1*"}|Blocks if empty
+M|Try to add|a.put_nowait(30)|${heap?"log n*":"1*"}|Raises Full if full
+M|Try to remove|x = a.get_nowait()|${heap?"log n*":"1*"}|Raises Empty if empty
+A|Approximate size|n = a.qsize()|1
+A|Check if empty|empty = a.empty()|1|State can change immediately
+A|Check if full|full = a.full()|1
+U|Complete each task|for _ in range(2):~    x = a.get()~    a.task_done()~a.join()|${heap?"n log n":"n"}|Wait until both initial tasks finish`);
+}
+
+// Standard sequence types often used alongside collections.
+add("java","extra","String","array","An immutable sequence of UTF-16 code units. Use equals to compare text by value.",'String s = "apple";',`
+A|Length|int n = s.length();|1
+A|Read character|char c = s.charAt(1);|1|Zero-based UTF-16 index
+A|Check if empty|boolean empty = s.isEmpty();|1
+A|Substring|String part = s.substring(1, 4);|k|End excluded
+S|Compare contents|boolean same = s.equals("apple");|n
+S|Ignore case|boolean same = s.equalsIgnoreCase("APPLE");|n
+S|Lexicographic order|int order = s.compareTo("pear");|n|Negative if s sorts before pear
+S|Find first index|int i = s.indexOf('p');|n|Returns -1 if absent
+S|Find last index|int i = s.lastIndexOf('p');|n
+S|Contains text|boolean has = s.contains("pp");|n|Fixed two-character pattern
+S|Prefix and suffix|boolean ok = s.startsWith("ap") && s.endsWith("le");|k|k characters checked
+U|Concatenate|String more = s + " pie";|n+k
+U|Replace characters|String other = s.replace('p', 'b');|n
+U|Uppercase|String upper = s.toUpperCase(java.util.Locale.ROOT);|n
+U|Lowercase|String lower = s.toLowerCase(java.util.Locale.ROOT);|n
+U|Strip whitespace|String clean = s.strip();|n
+U|Split on a comma|String[] parts = s.split(",");|n|split accepts a regular expression
+U|Join strings|String joined = String.join(", ", s, "pear");|n+k
+U|Convert to array|char[] chars = s.toCharArray();|n
+U|Reverse|String rev = new StringBuilder(s).reverse().toString();|n
+I|Visit code points|s.codePoints().forEach(System.out::println);|n`,"text");
+add("java","extra","StringBuilder","list","A mutable character sequence for building text with repeated append operations.",'StringBuilder s = new StringBuilder("apple");',`
+A|Length|int n = s.length();|1
+A|Capacity|int cap = s.capacity();|1
+A|Read character|char c = s.charAt(1);|1
+M|Append character|s.append('!');|1*
+M|Append text|s.append(" pie");|k*
+M|Insert|s.insert(0, "an ");|n+k
+M|Set character|s.setCharAt(0, 'A');|1
+M|Remove character|s.deleteCharAt(1);|n
+M|Delete range|s.delete(1, 3);|n|End excluded
+M|Replace range|s.replace(0, 5, "pear");|n+k
+M|Reverse|s.reverse();|n
+M|Clear|s.setLength(0);|1|Retains capacity
+S|Find text|int i = s.indexOf("pp");|n|Fixed pattern
+U|To string|String result = s.toString();|n
+I|Visit code points|s.codePoints().forEach(System.out::println);|n`,"text");
+cpp("extra","string","array","A mutable sequence of char values. With UTF-8 text, indexes refer to bytes.","string algorithm iostream",'std::string s = "apple";',`
+A|Length|auto n = s.size();|1|Also s.length()
+A|Check if empty|bool empty = s.empty();|1
+A|Read character|char c = s.at(1);|1|Checked access
+A|Read ends|char first = s.front(), last = s.back();|1
+A|Substring|auto part = s.substr(1, 3);|k|Start at 1 and take 3 characters
+A|C string|const char* p = s.c_str();|1
+M|Update character|s[0] = 'A';|1
+M|Append character|s.push_back('!');|1*
+M|Append text|s.append(" pie");|n+k
+M|Insert|s.insert(0, "an ");|n+k
+M|Remove last|s.pop_back();|1|Requires a nonempty string
+M|Erase range|s.erase(1, 2);|n|Position and count
+M|Replace|s.replace(0, 5, "pear");|n+k
+M|Clear|s.clear();|n
+S|Find character|auto pos = s.find('p');|n|Returns std::string::npos if absent
+S|Last index|auto pos = s.rfind('p');|n
+S|Contains text|bool found = s.find("pp") != std::string::npos;|n|Fixed pattern
+S|Compare|bool same = s == "apple";|n
+I|Traverse|for (char c : s) std::cout << c;|n
+U|Reverse|std::reverse(s.begin(), s.end());|n
+U|Sort|std::sort(s.begin(), s.end());|n log n`,"text");
+py("extra","str","array","An immutable sequence of Unicode code points. String operations return new values.",'s = "apple"',`
+A|Length|n = len(s)|1
+A|Read character|c = s[1]|1
+A|Last character|last = s[-1]|1
+A|Slice|part = s[1:4]|k|End excluded
+S|Check membership|found = "pp" in s|n|Fixed pattern
+S|First index|i = s.find("p")|n|Returns -1 if absent
+S|Strict search|i = s.index("p")|n|Raises ValueError if absent
+S|Last index|i = s.rfind("p")|n
+S|Count matches|count = s.count("p")|n
+S|Prefix and suffix|ok = s.startswith("ap") and s.endswith("le")|k|k characters checked
+S|Test characters|letters, digits = s.isalpha(), s.isdigit()|n
+U|Replace|other = s.replace("p", "b")|n
+U|Upper and lower case|upper, lower = s.upper(), s.lower()|n
+U|Strip whitespace|clean = s.strip()|n
+U|Split words|words = s.split()|n
+U|Split on comma|parts = s.split(",")|n
+U|Join|text = ", ".join([s, "pear"])|n+k
+U|Reverse|rev = s[::-1]|n
+U|Convert to list|chars = list(s)|n
+U|Encode as bytes|data = s.encode("utf-8")|n
+I|Traverse|for c in s:~    print(c)|n`,"string text");
+for(const type of ["bytes","bytearray"]){
+  const mutable=type==="bytearray";
+  py("extra",type,"array",(mutable?"A mutable":"An immutable")+" sequence of byte values from 0 through 255. Indexing returns an integer.",
+    mutable?'a = bytearray(b"apple")':'a = b"apple"',`
+A|Read a byte|x = a[0]|1|Returns 97
+A|Slice|part = a[1:4]|k
+S|Check membership|has = 97 in a|n
+S|Find bytes|i = a.find(b"p")|n
+S|Count matches|count = a.count(b"p")|n
+U|Decode as text|text = a.decode("utf-8")|n|Requires valid UTF-8
+U|To hexadecimal|hexadecimal = a.hex()|n
+U|Replace bytes|other = a.replace(b"p", b"b")|n${pSize}${pLoop}${mutable?`
+M|Set a byte|a[0] = 65|1
+M|Append|a.append(33)|1*
+M|Extend|a.extend(b" pie")|k*
+M|Insert|a.insert(0, 65)|n
+M|Pop last|x = a.pop()|1*
+M|Remove first match|a.remove(97)|n
+M|Reverse|a.reverse()|n
+M|Clear|a.clear()|n
+U|Freeze|data = bytes(a)|n`:`
+U|Make mutable|data = bytearray(a)|n`}`,"binary");
+}
+
+// Interface
+const $ = selector=>document.querySelector(selector);
+const escapeText = s=>s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const paths={
+  search:"M17 17l4 4 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0",
+  moon:"M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z",
+  sun:"M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1",
+  down:"M6 9l6 6 6-6",arrow:"M9 6l6 6-6 6",left:"M15 6l-6 6 6 6",close:"M6 6l12 12M6 18 18 6",
+  menu:"M3 6h18M3 12h18M3 18h18",terminal:"m4 5 7 7-7 7m9-1h7",
+  copy:"M8 10q0-2 2-2h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2zM15 5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2",
+  array:"M2 6.5h20v11H2zM8.6 7v10M15.4 7v10",
+  list:"M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5",
+  linked:"M10 13a5 5 0 0 0 7.5.6l3-3a5 5 0 0 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.6l-3 3a5 5 0 0 0 7 7L12 19",
+  set:"M15 12a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0m7 0a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0",
+  map:"M8 3H6q-2 0-2 2v4q0 3-2 3 2 0 2 3v4q0 2 2 2h2M16 3h2q2 0 2 2v4q0 3 2 3-2 0-2 3v4q0 2-2 2h-2M11 9h2m-2 6h2",
+  tree:"M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4m-6 4v-4h12v4",
+  stack:"M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
+  queue:"M3 5h18M3 19h18M2 12h7m-3-3 3 3-3 3M13 9v6m4-6v6m4-6v6",
+  deque:"M3 5h18M3 19h18M2 12h20M6 8l-4 4 4 4M18 8l4 4-4 4",
+  heap:"m12 3 10 17H2zM7 12h10M12 12v8"
+};
+const icon = name=>`<svg aria-hidden="true" class="icon ${name}" viewBox="0 0 24 24"><path d="${paths[name]}"/></svg>`;
+const languageMarks = {
+  java:'<path d="M13 1c4 4-8 5-2 10M16 5c-6 3-3 4-3 6" stroke="#ec6e26" stroke-width="1.6" fill="none"/><path d="M4 12q6 2 13 0l-1 5q-4 4-10 0zM17 13q7-2 1 4M3 20q8 3 17 0" stroke="#4182b7" stroke-width="1.6" fill="none"/>',
+  cpp:'<path d="M12 1 22 6v12l-10 5-10-5V6Z" fill="#3973b2"/><text x="12" y="15.5" font-size="10" fill="white" text-anchor="middle">C++</text>',
+  python:'<path d="M6 8V4Q6 1 12 1t6 3v5q0 3-3 3H8q-3 0-3 5H3Q1 17 1 12t3-4Z" fill="#3978a8"/><path transform="rotate(180 12 12)" d="M6 8V4Q6 1 12 1t6 3v5q0 3-3 3H8q-3 0-3 5H3Q1 17 1 12t3-4Z" fill="#edb92f"/><g fill="white"><circle cx="9" cy="4" r="1"/><circle cx="15" cy="20" r="1"/></g>'
+};
+function artwork(item){
+  // Draw a small collection diagram with raised tiles and labels.
+  function tile(x,y,label,active=false){
+    const stroke=active?"#007971":"#85a9b5";
+    return `<g transform="translate(${x} ${y})" stroke="${stroke}" stroke-width="1.2" stroke-linejoin="round">
+      <path d="M0 10 12 0H59L47 10Z" fill="${active?"#77e8d3":"#effafa"}"/>
+      <path d="M47 10 59 0V43L47 53Z" fill="${active?"#008d81":"#b3d4d8"}"/>
+      <path d="M0 10H47V53H0Z" fill="${active?"#1ebca9":"#faffff"}"/>
+      <text x="23.5" y="37" font-size="17" fill="${active?"#073d39":"#304b5e"}" stroke="none">${label}</text></g>`;
+  }
+  let content="";
+  if(item.group==="extra" && item.name.toLowerCase()!=="bitset"){
+    content=Array.from("apple",(c,i)=>tile(14+i*61,40,c,i===1)).join("");
+  }else if(item.group==="extra"){
+    content=[0,0,1,0,0,1,0,0].map((n,i)=>`<g transform="translate(${6+i*40} 49) scale(.65)">${tile(0,0,n,n===1)}</g>`).join("");
+  }else if(item.group==="maps"){
+    content=["a","b","c"].map((k,i)=>`<text x="98" y="${24+i*52}" fill="currentColor">${k}</text><path d="M118 ${19+i*52}h60m-6-6 6 6-6 6" fill="none" stroke="#55ada8" stroke-width="2"/><g transform="translate(198 ${i*52}) scale(.78)">${tile(0,0,10+i*10,i===1)}</g>`).join("");
+  }else if(item.group==="sets"){
+    content=`<ellipse cx="166" cy="72" rx="131" ry="62" fill="var(--soft)" stroke="#78c2b8" stroke-dasharray="5 4"/>${tile(65,49,10)}${tile(142,20,20,true)}${tile(202,69,30)}`;
+  }else if(item.icon==="stack"){
+    content=[10,20,30].map((n,i)=>tile(128+i*6,86-i*41,n,i===2)).join("");
+  }else if(item.icon==="heap"){
+    content=`<path d="M166 45 87 99M166 45l79 54" stroke="#5faeaa" stroke-width="2"/>${tile(135,5,lang==="cpp"?30:10,true)}${tile(60,85,20)}${tile(210,85,lang==="cpp"?10:30)}`;
+  }else{
+    const queue=item.group==="queues";
+    content=(queue?[10,20,30]:[10,20,30,40,50]).map((n,i)=>{
+      const x=(queue?76:14)+i*61, active=i===(queue?0:2);
+      return tile(x,40-(active?9:0),n,active)+(queue?"":`<text x="${x+24}" y="117" font-size="13" fill="${active?"var(--accent)":"var(--muted)"}">${i}</text>`);
+    }).join("");
+  }
+  return `<div class="art" aria-hidden="true"><svg viewBox="0 0 332 145" font-family="monospace" font-weight="600" text-anchor="middle">${content}</svg></div>`;
+}
+function highlight(code){
+  const tokens=/(#include\s*<[^>]+>|"[^"]*"|'[^']*'|\b\d+\w*\b|\b[A-Za-z_]\w*\b)/g;
+  return code.split(tokens).map((s,i,parts)=>{
+    if(i%2===0) return escapeText(s);
+    let kind="";
+    if(/^['"]/.test(s)) kind="str";
+    else if(/^\d/.test(s)) kind="num";
+    else if(/^(#include|(?:int|float|bool|boolean|double|auto|var|for|in|if|else|new|while|return|from|import|not|lambda|const|true|false|None|True|False|null)$)/.test(s)) kind="word";
+    else if(parts[i+1]?.startsWith("(")||/^[A-Z]/.test(s)||s==="length") kind="fn";
+    return kind?`<span class="${kind}">${escapeText(s)}</span>`:escapeText(s);
+  }).join("");
+}
+function complexity(time){
+  const bound=time.replace(/[?*]/g,"");
+  const style=bound==="1"?"fast":bound.includes("n log")?"slow":"";
+  const qualifier=time.endsWith("*")?"Amortized":time.endsWith("?")?"Average":"";
+  return `<div class="cost"><span class="${style}">O(${bound})</span>${qualifier?`<small>${qualifier}</small>`:""}</div>`;
+}
+const main=$("#content"), drawer=$("#drawer"), finder=$("#finder"), select=$("#language"), query=$("#query");
+let lang, current, timer;
+function link(item,index){
+  return "#"+lang+"/"+item.id+(index==null?"":"/"+(index+1));
+}
+function navigation(mobile){
+  let group="";
+  const items=catalog[lang];
+  const links=items.map(item=>{
+    const title=group===item.group?"":`<h3>${groupNames[item.group]}</h3>`;
+    group=item.group;
+    return title+`<a href="${link(item)}" ${item===current?'aria-current="page"':""}>${icon(item.icon)}${item.name}${item===current?icon("arrow"):""}</a>`;
+  }).join("");
+  return `<nav aria-label="${select.selectedOptions[0].text} collections"><div class="navTitle">Collections ${mobile?`<button class="square" aria-label="Close menu">${icon("close")}</button>`:`<span class="count">${items.length}</span>`}</div>${links}</nav>`;
+}
+function filter(kind){
+  let count=0;
+  document.querySelectorAll(".row[data-kind]").forEach(row=>{
+    row.hidden=kind!=="all" && row.dataset.kind!==kind;
+    if(!row.hidden)count++;
+  });
+  document.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.filter===kind));
+  $("#shown").textContent=count;
+}
+function render(){
+  const [slug,id,op]=location.hash.slice(1).split("/");
+  lang=Object.hasOwn(catalog,slug)?slug:"java";
+  const items=catalog[lang];
+  current=items.find(item=>item.id===id)||items[0];
+  const {name,group,description,setup,rows}=current;
+  select.value=lang;
+  const label=select.selectedOptions[0].text;
+  document.title=name+" · "+label+" · Collection Atlas";
+  $("#langName").textContent=label;
+  $("#langIcon").innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${languageMarks[lang]}</svg>`;
+  $("aside").innerHTML=navigation(false);
+  drawer.innerHTML=navigation(true);
+  const filters=Object.entries(categories).filter(([k])=>rows.some(row=>row.kind===k));
+  const i=items.indexOf(current),prev=items[i-1],next=items[i+1];
+  const variables=["n is the collection size"];
+  if(rows.some(r=>r.time.includes("k"))) variables.push("k is the number of additional or selected items");
+  if(rows.some(r=>r.time.includes("b"))) variables.push("b is the bucket count");
+  if(rows.some(r=>r.time.startsWith("w"))) variables.push("w is the number of storage words");
+  if(name==="ChainMap") variables.push("m is the number of layers");
+  main.innerHTML=`
+    <section class="intro">
+      <div>
+        <div class="crumb">
+          <button class="mobile" id="browse" aria-haspopup="dialog">${icon("menu")}Collections</button>
+          <span class="desktop">${label}</span>${icon("arrow")}${groupNames[group]}
+        </div>
+        <h1>${name}</h1><p>${description}</p>
+      </div>${artwork(current)}
+    </section>
+    <section class="setup" aria-label="Initialization">
+      <div class="codeHead">${icon("terminal")}Initialization
+        <button class="copySetup" data-copy="setup" aria-label="Copy initialization">${icon("copy")} Copy</button>
+      </div>
+      <pre>${setup.split("\n").map(line=>`<span class="line">${highlight(line)}</span>`).join("")}</pre>
+    </section>
+    <div class="sectionTitle"><h2>Methods &amp; operations</h2><span class="count" id="shown" aria-live="polite">${rows.length}</span></div>
+    <div class="filters" role="group" aria-label="Filter operations">
+      ${[["all","All"],...filters].map(([k,t])=>`<button data-filter="${k}" aria-pressed="${k==="all"}">${t}</button>`).join("")}
+    </div>
+    <div class="table">
+      <div class="row head"><span>Operation</span><span>Example</span><span>Time</span></div>
+      ${rows.map((row,index)=>`<div class="row" data-kind="${row.kind}" id="op${index+1}">
+        <div class="op">${escapeText(row.title)}${row.note?`<small>${escapeText(row.note)}</small>`:""}</div>
+        <code>${highlight(row.code)}</code>${complexity(row.time)}
+        <button class="copy" data-copy="${index}" aria-label="Copy ${escapeText(row.title)}" title="Copy example">${icon("copy")}</button>
+      </div>`).join("")}
+    </div>
+    <p class="notes">${versions[lang]} · Each example starts from the initialization above. ${lang==="java"?"Put any imports above the class and statements inside a method. ":lang==="cpp"?"Put headers above main() and statements inside it. ":""}Time estimates assume constant-time element operations and typical implementations. ${variables.join(", ")}.${lang==="python"?" Estimates use CPython and exclude blocking time.":""}</p>
+    <div class="pager">
+      ${prev?`<a href="${link(prev)}">${icon("left")}${prev.name}</a>`:""}
+      ${next?`<a href="${link(next)}" class="next">${next.name}${icon("arrow")}</a>`:""}
+    </div>`;
+  window.scrollTo(0,0);
+  const active=$("aside [aria-current]");
+  if(active.getBoundingClientRect().bottom>innerHeight || active.getBoundingClientRect().top<$("header").offsetHeight){
+    $("aside").scrollTop=active.offsetTop-100;
+  }
+  const target=document.getElementById("op"+op);
+  if(target){
+    target.classList.add("highlight");
+    target.scrollIntoView({block:"center"});
+  }
+}
+
+function search(){
+  const terms=query.value.trim().toLowerCase().split(/\s+/);
+  const matches=text=>terms.every(t=>text.toLowerCase().includes(t));
+  const results=[];
+  for(const item of catalog[lang]){
+    const title=[item.name,item.aliases,groupNames[item.group]].join(" ");
+    if(matches(title)){
+      results.push({rank:item.name.toLowerCase().startsWith(terms[0])?0:2,
+        html:`<a href="${link(item)}">${icon(item.icon)}${item.name}<small>${groupNames[item.group]}</small></a>`});
+    }
+    if(!terms[0] || matches(title)) continue;
+    item.rows.forEach((row,index)=>{
+      const text=[row.title,row.code,row.note].join(" ");
+      if(matches(item.name+" "+item.aliases+" "+text)){
+        const rank=matches(row.title)||matches(row.code)?1:3;
+        results.push({rank,html:`<a href="${link(item,index)}">${icon("terminal")}${escapeText(row.title)}<small>${item.name}</small></a>`});
+      }
+    });
+  }
+  $("#results").innerHTML=results.sort((a,b)=>a.rank-b.rank).map(r=>r.html).join("")||"<p>No matches. Try a collection, method or operation.</p>";
+  $("#results").scrollTop=0;
+}
+function openSearch(){
+  query.value="";
+  query.placeholder="Search "+select.selectedOptions[0].text+" collections and methods";
+  search();
+  finder.showModal();
+  query.focus();
+}
+function openDrawer(){
+  drawer.showModal();
+  $("#drawer [aria-current]").scrollIntoView({block:"nearest"});
+}
+async function copySnippet(button){
+  const key=button.dataset.copy;
+  const text=key==="setup"?current.setup:current.rows[Number(key)].code;
+  let success=false;
+  try{
+    await navigator.clipboard.writeText(text);
+    success=true;
+  }catch{
+    const area=document.createElement("textarea");
+    area.value=text;
+    area.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";
+    document.body.append(area);
+    area.select();
+    try{success=document.execCommand("copy")}catch{}
+    area.remove();
+    button.focus({preventScroll:true});
+  }
+  if(!success){
+    const selection=window.getSelection();
+    const range=document.createRange();
+    range.selectNodeContents(key==="setup"?$("pre"):button.parentNode.querySelector("code"));
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+  $("#toast").textContent=success?"Copied to clipboard":"Text selected. Use your device’s copy command.";
+  clearTimeout(timer);
+  timer=setTimeout(()=>$("#toast").textContent="",2100);
+}
+function setTheme(dark){
+  document.documentElement.classList.toggle("dark",dark);
+  $("#theme").innerHTML=icon(dark?"sun":"moon");
+  $("#theme").title="Switch to "+(dark?"light":"dark")+" mode";
+  $("#theme").setAttribute("aria-label",$("#theme").title);
+}
+let dark=matchMedia("(prefers-color-scheme: dark)").matches;
+try{dark=JSON.parse(localStorage.getItem("atlas-dark"))??dark}catch{}
+setTheme(dark);
+$("#theme").onclick=()=>{
+  dark=!dark;
+  setTheme(dark);
+  try{localStorage.setItem("atlas-dark",JSON.stringify(dark))}catch{}
+};
+$(".lang").insertAdjacentHTML("beforeend",icon("down"));
+$("#searchButton").insertAdjacentHTML("afterbegin",icon("search"));
+$(".searchBox").insertAdjacentHTML("afterbegin",icon("search"));
+$(".searchBox button").innerHTML=icon("close");
+$("#mobileMenu").insertAdjacentHTML("afterbegin",icon("menu"));
+const header=$("header");
+window.addEventListener("scroll",()=>header.classList.toggle("scrolled",window.scrollY>55),{passive:true});
+$("#searchButton").onclick=openSearch;
+query.oninput=search;
+finder.onkeydown=event=>{
+  const anchors=[...$("#results").querySelectorAll("a")];
+  const pos=anchors.indexOf(document.activeElement);
+  if(event.key==="Enter" && document.activeElement===query){event.preventDefault();anchors[0]?.click()}
+  if(event.key==="ArrowDown" || event.key==="ArrowUp"){
+    event.preventDefault();
+    const next=pos+(event.key==="ArrowDown"?1:-1);
+    (anchors[next]||query).focus();
+  }
+};
+select.onchange=()=>{location.hash=select.value+"/"+catalog[select.value][0].id};
+document.addEventListener("keydown",e=>{
+  if(e.key==="/" && !e.altKey && !e.metaKey && !e.ctrlKey && !$("dialog[open]")){
+    e.preventDefault();
+    openSearch();
+  }
+});
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a");
+  const button=e.target.closest("button");
+  const dialog=e.target.closest("dialog");
+  if(dialog && (e.target===dialog||button||a))dialog.close();
+  if(a && a.hash===location.hash){e.preventDefault();render()}
+  if(!button)return;
+  if(button.id==="browse" || button.id==="mobileMenu")openDrawer();
+  if(button.hasAttribute("data-copy"))copySnippet(button);
+  if(button.dataset.filter){
+    filter(button.dataset.filter);
+    button.scrollIntoView({block:"nearest",inline:"nearest"});
+  }
+});
+window.addEventListener("hashchange",render);
+render();
+</script>
+</body>
+</html>
