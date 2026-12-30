@@ -14,4 +14,4 @@ https://roadmap.sh/frontend-beginner
 https://roadmap.sh/full-stack
 https://roadmap.sh/sql
 https://roadmap.sh/postgresql-dba
-
+https://roadmap.sh/typescript
