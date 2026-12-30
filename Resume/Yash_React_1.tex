@@ -1,0 +1,184 @@
+%------------------------
+% Resume in LaTeX
+%------------------------
+\documentclass[letterpaper,11pt]{article}
+\usepackage{lmodern}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{multicol}
+\input{glyphtounicode}
+\pagestyle{empty}
+\addtolength{\oddsidemargin}{-0.60in}
+\addtolength{\evensidemargin}{-0.50in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-0.70in}
+\addtolength{\textheight}{1.40in}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\titleformat{\section}
+  {\vspace{-4pt}\raggedright\large\bfseries}
+  {}
+  {0em}
+  {}
+  [\color{black}\titlerule \vspace{-5pt}]
+\pdfgentounicode=1
+\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2pt}}}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+  \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small #3} & \textit{\small #4} \\
+  \end{tabular*}
+  \vspace{-10pt}
+}
+\newcommand{\resumeProjectHeading}[2]{
+  \item
+  \begin{tabular*}{1.0\textwidth}{l@{\extracolsep{\fill}}r}
+      \small #1 & \textbf{\small #2}
+  \end{tabular*}
+  \vspace{-11pt}
+}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in,label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\setlength{\headheight}{14pt}
+\hypersetup{pdfauthor={Yashasvi},pdftitle={Yashasvi - React Frontend Developer}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.23in,label=\textbullet,itemsep=4pt,topsep=4pt,parsep=0pt]}
+\newcommand{\skill}[2]{\makebox[1.48in][l]{\textbf{#1}}#2\par}
+\begin{document}
+
+\begin{center}
+    {\Huge \bfseries Yashasvi}
+    \vspace{4pt}
+
+    \small
+    +91 8540904380 \hspace{0.2em}$|$\hspace{0.2em}
+    \href{mailto:kmryashasvi@gmail.com}{\underline{kmryashasvi@gmail.com}}
+    \hspace{0.2em}$|$\hspace{0.2em}
+    \href{https://www.linkedin.com/in/kmryashasvi}{\underline{www.linkedin.com/in/kmryashasvi}}
+    \hspace{0.2em}$|$\hspace{0.2em}
+    \href{https://www.yasv.win}{\underline{www.yasv.win}}
+\end{center}
+
+\section{Summary}
+{\small React Frontend Developer with 2 years of experience building enterprise web applications. Specializes in TypeScript, Redux Toolkit and REST API integration, with hands-on work in responsive design and keyboard accessibility.\par}
+\vspace{-5pt}
+
+\section{Technical Skills}
+{\small
+\skill{React Ecosystem}{React.js, React Hooks, React Router, Redux Toolkit, Context API}
+\skill{Languages}{JavaScript (ES6+), TypeScript, HTML5, CSS3, SQL}
+\skill{UI Development}{Material UI, Bootstrap, CSS Grid, responsive design, keyboard accessibility, Angular}
+\skill{API Integration}{REST APIs, Axios, JSON, JWT, Java, Spring Boot}
+\skill{Testing \& Tools}{Jest, unit testing, Postman, Git, GitHub, CI/CD, SonarQube}
+}
+\vspace{-5pt}
+
+\section{Experience}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{Tata Consultancy Services}
+{Jan 2025 - Present}
+{Full-Stack Developer}
+{}
+
+\resumeItemListStart
+\resumeItem{
+Built React interfaces for 6+ workflow features and connected them to Spring Boot REST APIs, reducing manual work for operations teams by 30\%.
+}
+\resumeItem{
+Created a spreadsheet-style Angular grid for 50,000 rows with bulk paste, file uploads and inline editing. Loaded data on demand and cached results to avoid repeat requests.
+}
+\resumeItem{
+Reduced p95 response time from 450 ms to 270 ms for workflow APIs serving 50,000+ daily requests by caching responses in Redis and adding PostgreSQL indexes.
+}
+\resumeItem{
+Resolved 2,000+ SonarQube issues with AI-assisted code analysis, reducing technical debt by 90\%.
+}
+\resumeItem{
+Mentored 2 developers on debugging and code review, helping them trace and fix issues in Spring Boot services.
+}
+\resumeItemListEnd
+
+\vspace{4pt}
+
+\resumeSubheading
+{Vandhana International Pvt. Ltd.}
+{May 2024 - Aug 2024}
+{Service Engineer}
+{}
+
+\resumeItemListStart
+
+\resumeItem{
+Validated track infrastructure data for Indian Railways with Python and corrected errors before system integration.
+}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+\vspace{-7pt}
+
+\section{Projects}
+\resumeSubHeadingListStart
+\vspace{-2pt}
+\resumeProjectHeading
+{\textbf{Portfolio and Photo Gallery} $|$ \emph{React, Redux Toolkit, React Router, CSS}}
+{\emph{\href{https://github.com/yashlikescode/yash-react}{\underline{GitHub}}}}
+\resumeItemListStart
+\resumeItem{
+Built a responsive photo gallery with CSS Grid and lazy-loaded images. Used React Hooks to filter photos by category and track the selected image as users browsed the results.
+}
+\resumeItem{
+Synchronized the navigation menu with the active page using React Router and Redux Toolkit.
+}
+\resumeItem{
+Made the photo viewer keyboard accessible. Users can browse with the arrow keys and press Escape to close the viewer and return focus to the selected thumbnail.
+}
+\resumeItemListEnd
+\vspace{4pt}
+\resumeProjectHeading
+{\textbf{MoviesDB - Movie Search and Collections} $|$ \emph{Angular, TypeScript, RxJS, Angular Material}}
+{\emph{\href{https://moviesdb.yasv.win/}{\underline{Live}} $|$ \href{https://github.com/Movies-DataBase}{\underline{GitHub}}}}
+\resumeItemListStart
+\resumeItem{
+Built a responsive interface for searching movies and managing personal collections. Saved search results and pagination in local storage so users could return to the same page.
+}
+\resumeItem{
+Cached OMDb responses to cut repeat lookups from 350 ms to 15 ms, with an 85\% cache hit rate.
+}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+\vspace{-7pt}
+
+\section{Education}
+\vspace{-2pt}
+\resumeSubHeadingListStart
+\resumeSubheading
+{Gati Shakti Vishwavidyalaya, Vadodara, Gujarat}
+{May 2020 - Apr 2024}
+{B.Tech - Electronics and Communication Engineering, CGPA 8.02}
+{}
+\resumeSubHeadingListEnd
+\vspace{-6pt}
+
+\section{Certifications}
+\vspace{-2pt}
+\begin{itemize}[leftmargin=0.23in,itemsep=0pt,topsep=2pt]
+    \item \small{\textbf{Claude Certified Developer - Foundations (CCDV-F)} -- Anthropic \hfill Dec 2026}
+    \item \small{\textbf{GitHub Copilot Certification (GH-300)} -- GitHub \hfill Jun 2026}
+    \item \small{\href{https://www.coursera.org/account/accomplishments/certificate/FYXNNW7JCL39}{\textbf{Advanced React}} -- Meta \hfill Apr 2024}
+\end{itemize}
+
+\end{document}

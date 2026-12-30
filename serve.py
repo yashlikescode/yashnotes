@@ -14,7 +14,9 @@ SCRIPT = Path(__file__).resolve()
 ROOT = SCRIPT.parent
 INDEX = ROOT / "index.html"
 START = '<script id="entries" type="application/json">'
+NOTES = '<script id="notes" type="application/json">'
 END = '</script>'
+MARKDOWN = {".md", ".markdown"}
 
 
 def visible(path):
@@ -39,13 +41,26 @@ def scan(folder):
             continue
 
 
-def build():
+def build(offline=False):
     template = INDEX.read_text(encoding="utf-8")
     before, rest = template.split(START, 1)
     _, after = rest.split(END, 1)
-    # Escape '<' so a filename can never close the JSON script element.
-    rows = [json.dumps(entry).replace("<", r"\u003c") for entry in scan(ROOT)]
-    return before + START + "\n[\n" + ",\n".join(rows) + "\n]\n" + END + after
+    middle, rest = after.split(NOTES, 1)
+    _, after = rest.split(END, 1)
+    rows = []
+    notes = {}
+    for entry in scan(ROOT):
+        rows.append(json.dumps(entry))
+        name, size, _ = entry
+        # Browsers restrict sibling file reads on file://. Only the static
+        # build needs a snapshot of note contents. Live requests load on demand.
+        if offline and size is not None and Path(name).suffix.lower() in MARKDOWN:
+            notes[name] = (ROOT / name).read_text(encoding="utf-8", errors="replace")
+    # Prevent filenames or Markdown from closing a JSON script element.
+    files = ",\n".join(rows).replace("<", r"\u003c")
+    sources = json.dumps(notes, ensure_ascii=False, indent=1).replace("<", r"\u003c")
+    return (before + START + "\n[\n" + files + "\n]\n" + END + middle
+            + NOTES + "\n" + sources + "\n" + END + after)
 
 
 class Browser(BaseHTTPRequestHandler):
@@ -53,7 +68,8 @@ class Browser(BaseHTTPRequestHandler):
         self.do_GET()
 
     def do_GET(self):
-        name = unquote(urlsplit(self.path).path).lstrip("/")
+        request = urlsplit(self.path)
+        name = unquote(request.path).lstrip("/")
         if name in ("", "index.html"):
             page = build().encode()
             self.headers_for("text/html; charset=utf-8", len(page))
@@ -67,7 +83,8 @@ class Browser(BaseHTTPRequestHandler):
             if not part or part.startswith(".") or "\x00" in part or not visible(path):
                 self.send_error(HTTPStatus.NOT_FOUND)
                 return
-        if path.is_dir():
+        is_note = path.suffix.lower() in MARKDOWN and path.is_file()
+        if path.is_dir() or (is_note and request.query != "raw=1"):
             self.send_response(HTTPStatus.FOUND)
             self.send_header("Location", "/#/" + quote(path.relative_to(ROOT).as_posix()))
             self.end_headers()
@@ -76,7 +93,7 @@ class Browser(BaseHTTPRequestHandler):
             self.send_error(HTTPStatus.NOT_FOUND)
             return
         mime = guess_type(path.name)[0] or "application/octet-stream"
-        if path.suffix.lower() in {".md", ".sh", ".cmd", ".tex", ".log", ".txt"}:
+        if is_note or path.suffix.lower() in {".sh", ".cmd", ".tex", ".log", ".txt"}:
             mime = "text/plain; charset=utf-8"
         with path.open("rb") as source:
             self.headers_for(mime, os.fstat(source.fileno()).st_size)
@@ -94,11 +111,11 @@ class Browser(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--build", action="store_true", help="update the snapshot in index.html and exit")
+    parser.add_argument("--build", action="store_true", help="embed the directory listing and Markdown contents in index.html and exit")
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
     if args.build:
-        INDEX.write_text(build(), encoding="utf-8")
+        INDEX.write_text(build(offline=True), encoding="utf-8")
     else:
         with ThreadingHTTPServer(("127.0.0.1", args.port), Browser) as server:
             print(f"Serving http://127.0.0.1:{server.server_port}/", flush=True)

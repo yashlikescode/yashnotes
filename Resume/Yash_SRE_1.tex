@@ -1,0 +1,233 @@
+%------------------------
+% Resume in LaTeX
+%------------------------
+\documentclass[letterpaper,11pt]{article}
+\usepackage{lmodern}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{multicol}
+\input{glyphtounicode}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\setlength{\footskip}{5pt}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\addtolength{\oddsidemargin}{-0.60in}
+\addtolength{\evensidemargin}{-0.50in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-0.70in}
+\addtolength{\textheight}{1.40in}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\titleformat{\section}
+  {\vspace{-4pt}\raggedright\large\bfseries}
+  {}
+  {0em}
+  {}
+  [\color{black}\titlerule \vspace{-5pt}]
+\pdfgentounicode=1
+\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2pt}}}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+  \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small #3} & \textit{\small #4} \\
+  \end{tabular*}
+  \vspace{-7pt}
+}
+\newcommand{\resumeProjectHeading}[2]{
+  \item
+  \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+      \small #1 & \textbf{\small #2}
+  \end{tabular*}
+  \vspace{-7pt}
+}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in,label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.23in,label=\textbullet]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\hypersetup{pdfauthor={Yashasvi},pdftitle={Yashasvi - Site Reliability Engineering (Linux)}}
+\begin{document}
+
+\begin{center}
+    {\Huge \bfseries Yashasvi}
+    \vspace{4pt}
+
+    \small
+    +91 8540904380 \hspace{0.2em}$|$\hspace{0.2em}
+    \href{mailto:kmryashasvi@gmail.com}{\underline{kmryashasvi@gmail.com}}
+    \hspace{0.2em}$|$\hspace{0.2em}
+    \href{https://www.linkedin.com/in/kmryashasvi}{\underline{www.linkedin.com/in/kmryashasvi}}
+    \hspace{0.2em}$|$\hspace{0.2em}
+    \href{https://www.yasv.win}{\underline{www.yasv.win}}
+\end{center}
+
+\section{Summary}
+\resumeSubHeadingListStart
+\resumeItem{
+Systems engineer focused on Linux operations and site reliability engineering (SRE). Two years of experience supporting enterprise applications, responding to production incidents on call and automating deployments across AWS and Azure.
+}
+\resumeSubHeadingListEnd
+\vspace{-15pt}
+
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.0in,label={},itemsep=0pt,topsep=2pt]
+\small{
+\item{
+\textbf{Linux Administration}: systemd, systemctl, process management, file permissions, Apache HTTP Server, PM2
+
+\textbf{Scripting \& Automation}: Bash, Python, SQL, awk, grep, sed, find
+
+\textbf{Networking}: SSH, HTTP/HTTPS, TLS, Certbot, port diagnostics with lsof
+
+\textbf{Site Reliability}: On-call incident response, log analysis, alerting, Amazon CloudWatch, AWS X-Ray
+
+\textbf{Cloud \& CI/CD}: Docker, Amazon ECS, AWS Fargate, Azure, Terraform, GitHub Actions, Git
+
+\textbf{Databases \& Caching}: PostgreSQL, DynamoDB, Redis, query optimization, indexing
+}}
+\end{itemize}
+\vspace{-11pt}
+
+\section{Experience}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{Tata Consultancy Services}
+{Jan 2025 - Present}
+{Systems Engineer}
+{}
+
+\resumeItemListStart
+\vspace{-5pt}
+\resumeItem{
+Handled on-call incidents for a platform serving over 50,000 API requests a day. Investigated production alerts by checking Linux process status and reviewing service logs.
+}
+
+\resumeItem{
+Managed Linux services and worked with developers and QA engineers to diagnose deployment and integration failures.
+}
+
+\resumeItem{
+Configured CloudWatch dashboards and alerts to monitor service health. Used structured logs and AWS X-Ray traces to follow requests across services.
+}
+
+\resumeItem{
+Deployed Java and Python services in Docker containers on Amazon ECS with AWS Fargate.
+}
+
+\resumeItem{
+Automated releases for eight applications with GitHub Actions, cutting deployment time by 40\% across development, staging and production.
+}
+
+\resumeItem{
+Cached frequent lookups in Redis and added PostgreSQL B-tree indexes, reducing database load by 35\% and cutting p95 API latency from 450~ms to 270~ms.
+}
+
+\resumeItem{
+Provisioned S3 buckets, DynamoDB tables and IAM roles with Terraform.
+}
+\resumeItemListEnd
+
+\vspace{4pt}
+
+\resumeSubheading
+{Vandhana International Pvt. Ltd.}
+{May 2024 - Aug 2024}
+{Service Engineer}
+{}
+
+\resumeItemListStart
+\vspace{-5pt}
+\resumeItem{
+Wrote Python scripts to find errors in Indian Railways track inspection data before system integration.
+}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+\vspace{-15pt}
+
+\section{Projects}
+\resumeSubHeadingListStart
+\vspace{-3pt}
+\resumeProjectHeading
+{\textbf{Linux Service Recovery Runbook} $|$ \emph{systemd, Apache, PM2, lsof}}
+{}
+\vspace{-13pt}
+
+\resumeItemListStart
+\resumeItem{
+Documented how to check Apache status with systemctl and find the ports used by Java services with lsof.
+}
+\resumeItem{
+Added checks for Docker's current status and whether its service or socket starts at boot.
+}
+\resumeItem{
+Outlined how to inspect Node.js logs, restart a failed process and configure PM2 to restore services after a reboot.
+}
+\resumeItemListEnd
+
+\vspace{-5pt}
+\resumeProjectHeading
+{\textbf{Linux Log and Process Analysis} $|$ \emph{Python, Bash, awk, grep}}
+{}
+\vspace{-13pt}
+
+\resumeItemListStart
+\resumeItem{
+Parsed 2,000 sample Linux log entries with Python and identified 490 authentication failures.
+}
+\resumeItem{
+Used grep to inspect events before and after exceptions and awk to count errors by category.
+}
+\resumeItem{
+Built a Bash pipeline with ps and awk to flag processes using more than 50\% of a CPU core.
+}
+\resumeItemListEnd
+
+\vspace{-5pt}
+\resumeProjectHeading
+{\textbf{MoviesDB - Container Deployment} $|$ \emph{Docker, GitHub Actions}}
+{\emph{\href{https://moviesdb.yasv.win/}{\underline{Live}} $|$ \href{https://github.com/Movies-DataBase}{\underline{GitHub}}}}
+\vspace{-13pt}
+
+\resumeItemListStart
+\resumeItem{
+Automated deployments with GitHub Actions so the web interface, authentication, movie catalog and recommendation services could each run and update independently in Docker containers.
+}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+\vspace{-12pt}
+
+\section{Education}
+\vspace{-2pt}
+\resumeSubHeadingListStart
+\resumeSubheading
+{Gati Shakti Vishwavidyalaya, Vadodara, Gujarat}
+{May 2020 - Apr 2024}
+{B.Tech - Electronics and Communication Engineering, CGPA: 8.02}
+{}
+\resumeSubHeadingListEnd
+\vspace{-16pt}
+
+\section{Certifications}
+\vspace{-2pt}
+\begin{itemize}[leftmargin=0.23in,itemsep=0pt,topsep=2pt]
+    \item \small{\textbf{Claude Certified Developer - Foundations (CCDV-F)} -- Anthropic \hfill Dec 2026}
+    \item \small{\textbf{GitHub Copilot Certification (GH-300)} -- GitHub \hfill Jun 2026}
+\end{itemize}
+
+\end{document}

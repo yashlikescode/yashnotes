@@ -1,0 +1,180 @@
+%------------------------
+% Resume in LaTeX
+%------------------------
+\documentclass[letterpaper,11pt]{article}
+\usepackage{lmodern}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{multicol}
+\input{glyphtounicode}
+\pagestyle{empty}
+\addtolength{\oddsidemargin}{-0.60in}
+\addtolength{\evensidemargin}{-0.50in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-0.70in}
+\addtolength{\textheight}{1.40in}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\titleformat{\section}
+  {\vspace{-4pt}\raggedright\large\bfseries}
+  {}
+  {0em}
+  {}
+  [\color{black}\titlerule \vspace{-5pt}]
+\pdfgentounicode=1
+\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2pt}}}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+  \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small #3} & \textit{\small #4} \\
+  \end{tabular*}
+  \vspace{-10pt}
+}
+\newcommand{\resumeProjectHeading}[2]{
+  \item
+  \begin{tabular*}{1.0\textwidth}{l@{\extracolsep{\fill}}r}
+      \small #1 & \textbf{\small #2}
+  \end{tabular*}
+  \vspace{-11pt}
+}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in,label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\setlength{\headheight}{14pt}
+\hypersetup{pdfauthor={Yashasvi},pdftitle={Yashasvi - Angular Frontend Developer}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.23in,label=\textbullet,itemsep=4pt,topsep=4pt,parsep=0pt]}
+\newcommand{\skill}[2]{\makebox[1.48in][l]{\textbf{#1}}#2\par}
+\begin{document}
+
+\begin{center}
+    {\Huge \bfseries Yashasvi}
+    \vspace{4pt}
+
+    \small
+    +91 8540904380 \hspace{0.2em}$|$\hspace{0.2em}
+    \href{mailto:kmryashasvi@gmail.com}{\underline{kmryashasvi@gmail.com}}
+    \hspace{0.2em}$|$\hspace{0.2em}
+    \href{https://www.linkedin.com/in/kmryashasvi}{\underline{www.linkedin.com/in/kmryashasvi}}
+    \hspace{0.2em}$|$\hspace{0.2em}
+    \href{https://www.yasv.win}{\underline{www.yasv.win}}
+\end{center}
+
+\section{Summary}
+{\small Angular Frontend Developer with 2 years of experience building enterprise web applications. Specializes in data entry and search interfaces, using TypeScript, RxJS and Angular Material to handle large datasets and asynchronous requests.\par}
+\vspace{-5pt}
+
+\section{Technical Skills}
+{\small
+\skill{Framework \& UI}{Angular, Angular Material, standalone components, Angular Router, template-driven forms}
+\skill{State Management}{RxJS, Observables, BehaviorSubject, NgRx, Angular services}
+\skill{Web Development}{TypeScript, JavaScript (ES6+), HTML5, CSS3, Bootstrap, responsive design, React.js}
+\skill{API Integration}{HttpClient, REST APIs, HTTP interceptors, route guards, JWT, Spring Boot}
+\skill{Testing \& Tools}{Jest, unit testing, Postman, Git, GitHub, CI/CD, SonarQube}
+}
+\vspace{-5pt}
+
+\section{Experience}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{Tata Consultancy Services}
+{Jan 2025 - Present}
+{Full-Stack Developer}
+{}
+
+\resumeItemListStart
+\resumeItem{
+Built a spreadsheet-style Angular grid for datasets of up to 50,000 rows. Users could upload files, paste blocks of cells or edit individual values in place.
+}
+\resumeItem{
+Used lazy loading to fetch grid data on demand. Ran independent API calls in parallel with RxJS and cached responses to avoid repeat requests.
+}
+\resumeItem{
+Connected React interfaces to Spring Boot APIs for 6+ features that cut manual work by 30\%.
+}
+\resumeItem{
+Cut p95 response time for workflow APIs from 450 ms to 270 ms with Redis caching and PostgreSQL indexing, reducing database load by 35\%.
+}
+\resumeItem{
+Resolved 2,000+ SonarQube issues with AI-assisted code analysis, reducing technical debt by 90\%.
+}
+\resumeItem{
+Mentored 2 developers on debugging and code review, helping them trace and fix issues in Spring Boot services.
+}
+\resumeItemListEnd
+
+\vspace{4pt}
+
+\resumeSubheading
+{Vandhana International Pvt. Ltd.}
+{May 2024 - Aug 2024}
+{Service Engineer}
+{}
+
+\resumeItemListStart
+
+\resumeItem{
+Validated track infrastructure data for Indian Railways with Python and corrected errors before system integration.
+}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+\vspace{-7pt}
+
+\section{Projects}
+\resumeSubHeadingListStart
+\vspace{-2pt}
+\resumeProjectHeading
+{\textbf{MoviesDB - Movie Search and Collections} $|$ \emph{Angular, TypeScript, RxJS, Angular Material}}
+{\emph{\href{https://moviesdb.yasv.win/}{\underline{Live}} $|$ \href{https://github.com/Movies-DataBase}{\underline{GitHub}}}}
+\resumeItemListStart
+\resumeItem{
+Built standalone Angular components for movie search, paginated results and personal collections. Restored the search term, results and page number from local storage when users returned.
+}
+\resumeItem{
+Created an Angular Material dialog that lets users add a film to multiple collections at once. Used RxJS forkJoin to run requests in parallel and report duplicate entries or failures for each collection.
+}
+\resumeItem{
+Added username and email availability checks to the registration form. Debounced input by 350 ms and used request IDs to prevent older responses from overwriting newer validation results.
+}
+\resumeItem{
+Redirected signed-out users to the login page with Angular route guards. Handled JWTs and HTTP 401 responses in a shared interceptor so components did not need separate session checks.
+}
+\resumeItem{
+Reduced repeat movie lookups from 350 ms to 15 ms by caching OMDb responses, with an 85\% cache hit rate.
+}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+\vspace{-7pt}
+
+\section{Education}
+\vspace{-2pt}
+\resumeSubHeadingListStart
+\resumeSubheading
+{Gati Shakti Vishwavidyalaya, Vadodara, Gujarat}
+{May 2020 - Apr 2024}
+{B.Tech - Electronics and Communication Engineering, CGPA 8.02}
+{}
+\resumeSubHeadingListEnd
+\vspace{-6pt}
+
+\section{Certifications}
+\vspace{-2pt}
+\begin{itemize}[leftmargin=0.23in,itemsep=0pt,topsep=2pt]
+    \item \small{\textbf{Claude Certified Developer - Foundations (CCDV-F)} -- Anthropic \hfill Dec 2026}
+    \item \small{\textbf{GitHub Copilot Certification (GH-300)} -- GitHub \hfill Jun 2026}
+\end{itemize}
+
+\end{document}
